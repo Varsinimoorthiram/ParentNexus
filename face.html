@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTrack - Smart Education System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --primary-light: #4895ef;
+            --secondary: #7209b7;
+            --secondary-light: #b5179e;
+            --accent: #f72585;
+            --accent-light: #ff70a6;
+            --success: #4cc9f0;
+            --success-light: #56cfe1;
+            --warning: #f9c74f;
+            --warning-dark: #f8961e;
+            --danger: #f94144;
+            --danger-light: #f3722c;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gray: #6c757d;
+            --border-color: #dee2e6;
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary-light) 0%, var(--accent) 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent-light) 0%, var(--warning) 100%);
+            --gradient-success: linear-gradient(135deg, var(--success) 0%, var(--primary-light) 100%);
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            --sidebar-width: 250px;
+        }
+
+        body {
+            background: linear-gradient(120deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .background-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+
+        .shape-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            top: -250px;
+            left: -250px;
+            filter: blur(40px);
+        }
+
+        .shape-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--secondary);
+            bottom: -200px;
+            right: -200px;
+            filter: blur(40px);
+        }
+
+        .shape-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--accent);
+            top: 50%;
+            left: 70%;
+            filter: blur(40px);
+        }
+
+        /* Header */
+        .header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: white;
+            background: var(--gradient-accent);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .lang-select {
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            border: 2px solid white;
+            background: var(--gradient-primary);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 500;
+            outline: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .lang-select:hover {
+            background: var(--gradient-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(114, 9, 183, 0.4);
+        }
+
+        .lang-select option {
+            color: var(--dark);
+            background: white;
+            font-weight: 500;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(67, 97, 238, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-staff {
+            background: var(--gradient-accent);
+            color: white;
+            border: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 2rem;
+            background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0.85;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 6rem 2rem;
+            background: white;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+            font-size: 1.4rem;
+        }
+
+        .feature-card p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* Dashboard Preview */
+        .dashboard-preview {
+            padding: 6rem 2rem;
+            background: linear-gradient(120deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            display: none;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transform: perspective(1000px) rotateX(5deg);
+            transition: transform 0.5s ease;
+        }
+
+        .dashboard-container:hover {
+            transform: perspective(1000px) rotateX(0);
+        }
+
+        .dashboard-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-role {
+            padding: 0.3rem 0.8rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            gap: 0;
+            background: #f1f3f9;
+            padding: 0;
+            overflow-x: auto;
+        }
+
+        .nav-item {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .nav-item:not(.active):hover {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: var(--gradient-primary);
+            color: white;
+        }
+
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .dashboard-content {
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            min-height: 400px;
+        }
+
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 1.2rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-size: 1.3rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f5 100%);
+            padding: 1.2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-primary);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.07);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            margin: auto;
+            padding: 2.5rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .close {
+            color: #aaa;
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: var(--accent);
+            transform: rotate(90deg);
+        }
+
+        .modal h2 {
+            margin-bottom: 1.5rem;
+            text-align: center;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .modal input,
+        .modal select {
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .modal input:focus,
+        .modal select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+
+        /* Face Recognition Styles */
+        .face-login-container {
+            margin-top: 20px;
+        }
+
+        .camera-container {
+            position: relative;
+            width: 300px;
+            height: 225px;
+            margin: 20px auto;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #000;
+            border: 3px solid var(--primary);
+        }
+
+        .camera-feed {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .face-detection-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .face-box {
+            position: absolute;
+            border: 3px solid #00ff00;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+        }
+
+        .face-guide {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 150px;
+            height: 150px;
+            border: 3px solid rgba(102, 126, 234, 0.8);
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .face-guide::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 130px;
+            height: 130px;
+            border: 2px dashed rgba(102, 126, 234, 0.6);
+            border-radius: 50%;
+        }
+
+        .status-panel {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            border-left: 4px solid var(--primary);
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .status-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .status-icon {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        .status-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-warning {
+            background: #ffc107;
+            color: white;
+        }
+
+        .status-error {
+            background: #dc3545;
+            color: white;
+        }
+
+        .status-pending {
+            background: #6c757d;
+            color: white;
+        }
+
+        .verification-result {
+            text-align: center;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .result-success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+        }
+
+        .result-error {
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+        }
+
+        .confidence-bar {
+            width: 100%;
+            height: 15px;
+            background: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #dc3545 0%, #ffc107 50%, #28a745 100%);
+            transition: width 0.5s ease;
+        }
+
+        .instructions {
+            background: #e3f2fd;
+            border: 1px solid #bbdefb;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 12px 0;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .instructions h4 {
+            margin-bottom: 8px;
+            color: #1565c0;
+        }
+
+        .instructions ul {
+            margin-left: 15px;
+        }
+
+        .instructions li {
+            margin-bottom: 3px;
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Toast Notifications */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .toast {
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            animation: slideIn 0.3s ease;
+        }
+
+        .toast.success {
+            background: var(--success);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .toast.warning {
+            background: var(--warning);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .dashboard-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            .hero {
+                padding: 4rem 1rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero p {
+                font-size: 1.1rem;
+            }
+            .features, .dashboard-preview {
+                padding: 4rem 1rem;
+            }
+            .dashboard-nav {
+                overflow-x: auto;
+                padding: 0;
+            }
+            .nav-item {
+                padding: 1rem;
+            }
+            .camera-container {
+                width: 250px;
+                height: 190px;
+            }
+            .modal-content {
+                padding: 1.5rem;
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            .feature-card {
+                padding: 1.5rem 1rem;
+            }
+            .dashboard-content {
+                padding: 1.5rem;
+            }
+            .modal-content {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container"></div>
+    <!-- Message Modal -->
+<div id="messageModal" class="modal">
+  <div class="modal-content">
+    <span class="close">&times;</span>
+    <h2 id="messageModalTitle">Message Details</h2>
+    <form id="messageForm">
+      <div class="form-group">
+        <label for="messageSender">From</label>
+        <input type="text" id="messageSender" name="sender" readonly />
+      </div>
+      <div class="form-group">
+        <label for="messageContent">Message</label>
+        <textarea id="messageContent" name="content" rows="5" readonly></textarea>
+      </div>
+      <button type="submit" id="saveMessageBtn" class="btn btn-primary" style="display:none;">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EduTrack</span>
+        </div>
+        <div class="header-actions">
+            <select id="languageSwitcher" class="lang-select">
+                <option value="en">English</option>
+                <option value="ta">தமிழ்</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="parentLoginBtn">Parent Login</button>
+                <button class="btn btn-staff" id="staffLoginBtn">Staff Login</button>
+                <button class="btn btn-primary" id="registerBtn">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 id="heroTitle">ParentNexus - Bridging Parents and Teachers</h1>
+            <p id="heroDesc">Connecting parents, students, and educators through secure, real-time communication and comprehensive academic tracking.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                <button class="btn btn-primary" id="getStartedParentBtn">Parent Portal</button>
+                <button class="btn btn-outline" id="getStartedStaffBtn">Staff Portal</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-title">
+            <h2 id="featuresTitle">Platform Features</h2>
+            <p id="featuresDesc">Comprehensive tools for modern education management with advanced security and communication features</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h3 id="feature1">Real-time Academic Tracking</h3>
+                <p id="feature1desc">Monitor grades, assignments, and academic progress with instant updates and detailed analytics</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-video"></i>
+                <h3 id="feature2">Video Conferencing</h3>
+                <p id="feature2desc">Secure parent-teacher meetings with built-in scheduling and recording capabilities</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3 id="feature3">Face Recognition Security</h3>
+                <p id="feature3desc">Advanced biometric authentication ensuring only authorized access to student data</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-globe"></i>
+                <h3 id="feature4">Multi-Language Support</h3>
+                <p id="feature4desc">Interface available in multiple languages for diverse parent communities</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-bell"></i>
+                <h3 id="feature5">Smart Notifications</h3>
+                <p id="feature5desc">Instant alerts via SMS, email, and push notifications for important updates</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3 id="feature6">Attendance Monitoring</h3>
+                <p id="feature6desc">Real-time attendance tracking with automated parent notifications</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section class="dashboard-preview" id="dashboardSection">
+        <div class="section-title">
+            <h2 id="dashboardTitle">Dashboard</h2>
+            <p id="dashboardDescription">Manage and monitor educational activities</p>
+        </div>
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <h3 id="dashboardHeaderTitle">Dashboard</h3>
+                    <span class="user-role" id="userRole">Parent</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span id="userEmailSpan">Not logged in</span>
+                    <button class="btn btn-outline" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+            <div class="dashboard-nav">
+                <div class="nav-item active" data-tab="overview">Overview</div>
+                <div class="nav-item" data-tab="academic">Academic</div>
+                <div class="nav-item" data-tab="attendance">Attendance</div>
+                <div class="nav-item" data-tab="notifications">Notifications</div>
+                <div class="nav-item" data-tab="messages">Messages</div>
+                <div class="nav-item" id="manageTab" data-tab="manage" style="display:none;">Manage Students</div>
+            </div>
+            <div class="dashboard-content" id="dashboardContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            
+            <!-- Login Type Selection for Parent Login -->
+            <div id="parentLoginTypeSelection" class="login-type-selection" style="display:none;">
+                <h2>Select Login Method</h2>
+                <div class="login-type-buttons">
+                    <button class="login-type-btn active" id="parentTraditionalBtn">
+                        <i class="fas fa-user-friends"></i><br>
+                        <div>Traditional Login</div>
+                    </button>
+                    <button class="login-type-btn" id="parentFaceLoginBtn">
+                        <i class="fas fa-user-shield"></i><br>
+                        <div>Face Recognition</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Traditional Parent Login Form -->
+            <div id="parentLoginForm" style="display:none;">
+                <h2>Parent Login</h2>
+                <form id="formParentLogin">
+                    <label for="parentLoginEmail">Email</label>
+                    <input type="email" id="parentLoginEmail" name="email" required />
+                    <label for="parentLoginPassword">Password</label>
+                    <input type="password" id="parentLoginPassword" name="password" required />
+                    <button type="submit" class="btn btn-primary">Login as Parent</button>
+                </form>
+            </div>
+
+            <!-- Face Recognition Login -->
+            <div id="faceLoginForm" style="display:none;">
+                <h2>Face Recognition Login</h2>
+                
+                <div class="instructions">
+                    <h4>Face Recognition Instructions:</h4>
+                    <ul>
+                        <li>Enter your registered email address</li>
+                        <li>Position your face within the circular guide</li>
+                        <li>Ensure good lighting and look directly at the camera</li>
+                        <li>Hold still for 2-3 seconds during verification</li>
+                    </ul>
+                </div>
+
+                <div style="margin-bottom: 15px;">
+                    <label for="faceLoginEmail">Registered Email</label>
+                    <input type="email" id="faceLoginEmail" placeholder="Enter your registered email" required>
+                </div>
+
+                <div class="face-login-container">
+                    <div class="camera-container">
+                        <video id="faceVideo" class="camera-feed" autoplay muted playsinline style="display: none;"></video>
+                        <canvas id="faceCanvas" style="display: none;"></canvas>
+                        <div class="face-detection-overlay" id="faceOverlay"></div>
+                        <div class="face-guide"></div>
+                    </div>
+
+                    <div class="status-panel">
+                        <div class="status-item">
+                            <div class="status-icon status-pending" id="camera-status">!</div>
+                            <span id="camera-status-text">Camera not initialized</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-icon status-pending" id="face-status">!</div>
+                            <span id="face-status-text">No face detected</span>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-icon status-pending" id="verification-status">!</div>
+                            <span id="verification-status-text">Waiting for verification</span>
+                        </div>
+                    </div>
+
+                    <div id="verificationResult" class="verification-result" style="display: none;">
+                        <h3 id="resultTitle"></h3>
+                        <p id="resultMessage"></p>
+                        <div class="confidence-bar">
+                            <div class="confidence-fill" id="confidenceFill" style="width: 0%;"></div>
+                        </div>
+                        <p>Confidence: <span id="confidenceText">0%</span></p>
+                    </div>
+
+                    <button id="startFaceCamera" class="btn btn-primary" style="width: 100%; margin-top: 15px;">Start Camera</button>
+                    <button id="verifyFace" class="btn btn-primary" style="width: 100%; margin-top: 10px; display: none;" disabled>Verify Face</button>
+                    <button id="loginSuccess" class="btn btn-success" style="width: 100%; margin-top: 10px; display: none;">Continue to Dashboard</button>
+                </div>
+            </div>
+
+            <!-- Staff Login Form -->
+            <div id="staffLoginForm" style="display:none;">
+                <h2>Staff Login</h2>
+                <form id="formStaffLogin">
+                    <label for="staffLoginEmail">Staff Email</label>
+                    <input type="email" id="staffLoginEmail" name="email" required />
+                    <label for="staffLoginPassword">Password</label>
+                    <input type="password" id="staffLoginPassword" name="password" required />
+                    <label for="staffId">Staff ID</label>
+                    <input type="text" id="staffId" name="staffId" required />
+                    <button type="submit" class="btn btn-staff">Login as Staff</button>
+                </form>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" style="display:none;">
+                <h2>Parent Registration</h2>
+                <form id="formRegister">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" name="name" required />
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" name="email" required />
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" required />
+                    <label for="registerStudentId">Student ID</label>
+                    <input type="text" id="registerStudentId" name="studentId" required />
+                    <label for="registerPhone">Phone Number</label>
+                    <input type="tel" id="registerPhone" name="phone" required />
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let authToken = null;
+        let currentUser = null;
+        let currentUserType = 'parent';
+        let faceStream = null;
+        let faceDetectionInterval = null;
+
+        // Mock enrolled parents for face recognition demo
+        const enrolledParents = {
+            'parent1@example.com': {
+                name: 'John Doe',
+                email: 'parent1@example.com',
+                faceTemplate: { id: 'demo123', confidence: 0.9 }
+            },
+            'parent2@example.com': {
+                name: 'Jane Smith',
+                email: 'parent2@example.com',
+                faceTemplate: { id: 'demo456', confidence: 0.85 }
+            }
+        };
+
+        // Mock traditional login data
+        const mockParents = [
+            {
+                id: 1,
+                email: 'parent1@example.com',
+                password: 'password',
+                name: 'John Doe',
+                studentId: 1,
+                phone: '555-123-4567'
+            },
+            {
+                id: 2,
+                email: 'parent2@example.com', 
+                password: 'password',
+                name: 'Jane Smith',
+                studentId: 2,
+                phone: '555-234-5678'
+            }
+        ];
+
+        // Mock data
+        const mockStudents = [
+            {
+                id: 1,
+                name: 'Emily Johnson',
+                grade: '10th Grade',
+                class: '10-A',
+                parentId: 1,
+                attendance: 95,
+                grades: { math: 90, science: 88, english: 91, history: 85 }
+            },
+            {
+                id: 2,
+                name: 'John Smith',
+                grade: '9th Grade',
+                class: '9-B',
+                parentId: 2,
+                attendance: 88,
+                grades: { math: 85, science: 92, english: 87, history: 89 }
+            }
+        ];
+        const mockStaffMembers = [
+            {
+                id: 101,
+                email: 'teacher@school.edu',
+                password: 'password',
+                staffId: 'T1001',
+                name: 'Dr. Michael Brown',
+                department: 'Mathematics'
+            }
+        ];
+
+        // DOM Elements
+        const authModal = document.getElementById('authModal');
+        const parentLoginTypeSelection = document.getElementById('parentLoginTypeSelection');
+        const parentLoginForm = document.getElementById('parentLoginForm');
+        const faceLoginForm = document.getElementById('faceLoginForm');
+        const staffLoginForm = document.getElementById('staffLoginForm');
+        const registerForm = document.getElementById('registerForm');
+        const dashboardSection = document.getElementById('dashboardSection');
+        const heroSection = document.querySelector('.hero');
+        const featuresSection = document.querySelector('.features');
+        // Message Modal elements
+const messageModal = document.getElementById("messageModal");
+const messageForm = document.getElementById("messageForm");
+const messageSender = document.getElementById("messageSender");
+const messageContent = document.getElementById("messageContent");
+const saveMessageBtn = document.getElementById("saveMessageBtn");
+const messageCloseBtn = messageModal.querySelector(".close");
+
+// Example mock messages (replace with DB later)
+const mockMessages = [
+  { id: 1, sender: "Dr. Michael Brown", content: "Regarding Emily's progress in mathematics...", time: "2 hours ago" },
+  { id: 2, sender: "Ms. Jennifer Wilson", content: "School event next week...", time: "1 day ago" }
+];
+
+// Load Messages Tab
+function loadMessages() {
+  dashboardContent.innerHTML = `
+    <div class="dashboard-card">
+      <h3><i class="fas fa-envelope"></i> Messages</h3>
+      <ul class="message-list">
+        ${mockMessages.map(msg => `
+          <li class="message-item" data-id="${msg.id}">
+            <div class="message-avatar">${msg.sender.split(" ").map(w=>w[0]).join("")}</div>
+            <div class="message-content">
+              <div class="message-sender">${msg.sender}</div>
+              <div class="message-preview">${msg.content}</div>
+              <div class="message-time">${msg.time}</div>
+            </div>
+          </li>`).join("")}
+      </ul>
+    </div>
+  `;
+
+  // Add click listeners
+  document.querySelectorAll(".message-item").forEach(item => {
+    item.addEventListener("click", () => {
+      const msgId = item.getAttribute("data-id");
+      const msg = mockMessages.find(m => m.id == msgId);
+
+      messageSender.value = msg.sender;
+      messageContent.value = msg.content;
+
+      // If staff is logged in, allow editing
+      if (currentUserType === "staff") {
+        messageContent.removeAttribute("readonly");
+        saveMessageBtn.style.display = "block";
+      } else {
+        messageContent.setAttribute("readonly", true);
+        saveMessageBtn.style.display = "none";
+      }
+
+      messageModal.classList.add("show");
+    });
+  });
+}
+
+// Save edited message (staff only)
+messageForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const sender = messageSender.value;
+  const content = messageContent.value;
+
+  const msg = mockMessages.find(m => m.sender === sender);
+  if (msg) msg.content = content;
+
+  loadMessages(); // Refresh message list
+  messageModal.classList.remove("show");
+});
+
+// Close modal
+messageCloseBtn.addEventListener("click", () => {
+  messageModal.classList.remove("show");
+});
+navItems.forEach(item => {
+  item.addEventListener('click', () => {
+    navItems.forEach(i => i.classList.remove('active'));
+    item.classList.add('active');
+
+    const tab = item.getAttribute('data-tab');
+
+    if (tab === "overview") {
+      loadOverview();
+    } else if (tab === "academic") {
+      loadAcademic();
+    } else if (tab === "attendance") {
+      loadAttendance();
+    } else if (tab === "notifications") {
+      loadNotifications();
+    } else if (tab === "messages") {
+      loadMessages();   // 🔥 add this
+    } else if (tab === "videocall") {
+      loadVideoConference();
+    }
+  });
+});
+
+
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Auth buttons
+            document.getElementById('parentLoginBtn').addEventListener('click', () => showModal('parent'));
+            document.getElementById('staffLoginBtn').addEventListener('click', () => showModal('staff'));
+            document.getElementById('registerBtn').addEventListener('click', () => showModal('register'));
+            document.getElementById('getStartedParentBtn').addEventListener('click', () => showModal('parent'));
+            document.getElementById('getStartedStaffBtn').addEventListener('click', () => showModal('staff'));
+
+            // Modal close
+            document.querySelectorAll('.close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    hideModal();
+                });
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === authModal) {
+                    hideModal();
+                }
+            });
+
+            // Login type selection
+            document.getElementById('parentTraditionalBtn').addEventListener('click', () => selectParentLoginType('traditional'));
+            document.getElementById('parentFaceLoginBtn').addEventListener('click', () => selectParentLoginType('face'));
+
+            // Form submissions
+            document.getElementById('formParentLogin').addEventListener('submit', handleParentLogin);
+            document.getElementById('formStaffLogin').addEventListener('submit', handleStaffLogin);
+            document.getElementById('formRegister').addEventListener('submit', handleRegister);
+
+            // Face recognition buttons
+            document.getElementById('startFaceCamera').addEventListener('click', startFaceCamera);
+            document.getElementById('verifyFace').addEventListener('click', verifyFace);
+            document.getElementById('loginSuccess').addEventListener('click', loginSuccess);
+
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', handleLogout);
+
+            // Navigation tabs
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                    item.classList.add('active');
+                    const tab = item.getAttribute('data-tab');
+                    loadTabContent(tab);
+                });
+            });
+
+            // Add demo info alert
+            showAlert('Demo face login emails: parent1@example.com or parent2@example.com', 'info');
+        });
+
+        // Modal Functions
+        function showModal(type) {
+            hideAllForms();
+            switch(type) {
+                case 'parent':
+                    parentLoginTypeSelection.style.display = 'block';
+                    break;
+                case 'staff':
+                    staffLoginForm.style.display = 'block';
+                    break;
+                case 'register':
+                    registerForm.style.display = 'block';
+                    break;
+            }
+            authModal.classList.add('show');
+        }
+
+        function hideModal() {
+            authModal.classList.remove('show');
+            hideAllForms();
+            resetForms();
+            stopFaceCamera();
+        }
+
+        function hideAllForms() {
+            parentLoginTypeSelection.style.display = 'none';
+            parentLoginForm.style.display = 'none';
+            faceLoginForm.style.display = 'none';
+            staffLoginForm.style.display = 'none';
+            registerForm.style.display = 'none';
+        }
+
+        function resetForms() {
+            document.getElementById('formParentLogin').reset();
+            document.getElementById('formStaffLogin').reset();
+            document.getElementById('formRegister').reset();
+            document.getElementById('faceLoginEmail').value = '';
+            document.getElementById('verificationResult').style.display = 'none';
+        }
+
+        function selectParentLoginType(type) {
+            const traditionalBtn = document.getElementById('parentTraditionalBtn');
+            const faceBtn = document.getElementById('parentFaceLoginBtn');
+            
+            traditionalBtn.classList.toggle('active', type === 'traditional');
+            faceBtn.classList.toggle('active', type === 'face');
+            
+            setTimeout(() => {
+                parentLoginTypeSelection.style.display = 'none';
+                if (type === 'traditional') {
+                    parentLoginForm.style.display = 'block';
+                } else {
+                    faceLoginForm.style.display = 'block';
+                }
+            }, 300);
+        }
+
+        // Authentication Functions
+        async function handleParentLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('parentLoginEmail').value.trim();
+            const password = document.getElementById('parentLoginPassword').value.trim();
+
+            const parent = mockParents.find(p => p.email === email && p.password === password);
+            if (parent) {
+                authToken = 'parent-token-' + parent.id;
+                currentUser = parent;
+                currentUserType = 'parent';
+                hideModal();
+                showDashboard();
+                showToast('Login successful!', 'success');
+            } else {
+                showToast('Invalid email or password', 'error');
+            }
+        }
+
+        async function handleStaffLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('staffLoginEmail').value.trim();
+            const password = document.getElementById('staffLoginPassword').value.trim();
+            const staffId = document.getElementById('staffId').value.trim();
+
+            const staff = mockStaffMembers.find(s => 
+                s.email === email && s.password === password && s.staffId === staffId
+            );
+            if (staff) {
+                authToken = 'staff-token-' + staff.id;
+                currentUser = staff;
+                currentUserType = 'staff';
+                hideModal();
+                showDashboard();
+                showToast('Staff login successful!', 'success');
+            } else {
+                showToast('Invalid staff credentials', 'error');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value.trim();
+            const email = document.getElementById('registerEmail').value.trim();
+            const password = document.getElementById('registerPassword').value.trim();
+            const studentId = document.getElementById('registerStudentId').value.trim();
+            const phone = document.getElementById('registerPhone').value.trim();
+
+            if (mockParents.some(p => p.email === email)) {
+                showToast('Email already registered', 'error');
+                return;
+            }
+
+            const newParent = {
+                id: mockParents.length + 1,
+                email: email,
+                password: password,
+                name: name,
+                studentId: parseInt(studentId),
+                phone: phone
+            };
+
+            mockParents.push(newParent);
+            authToken = 'parent-token-' + newParent.id;
+            currentUser = newParent;
+            currentUserType = 'parent';
+            hideModal();
+            showDashboard();
+            showToast('Registration successful!', 'success');
+        }
+
+        function handleLogout() {
+            authToken = null;
+            currentUser = null;
+            currentUserType = 'parent';
+            dashboardSection.style.display = 'none';
+            heroSection.style.display = 'block';
+            featuresSection.style.display = 'block';
+            showToast('Logged out successfully', 'success');
+        }
+
+        // Face Recognition Functions
+        async function startFaceCamera() {
+            try {
+                faceStream = await navigator.mediaDevices.getUserMedia({
+                    video: { 
+                        width: 640, 
+                        height: 480,
+                        facingMode: 'user'
+                    }
+                });
+                
+                const video = document.getElementById('faceVideo');
+                video.srcObject = faceStream;
+                video.style.display = 'block';
+                
+                updateStatus('camera-status', 'success', 'Camera active');
+                
+                document.getElementById('startFaceCamera').style.display = 'none';
+                document.getElementById('verifyFace').style.display = 'block';
+                
+                startFaceDetection();
+                showAlert('Camera started! Position your face in the guide.', 'success');
+                
+            } catch (error) {
+                console.error('Error accessing camera:', error);
+                updateStatus('camera-status', 'error', 'Camera access denied');
+                showAlert('Unable to access camera. Please check permissions.', 'error');
+            }
+        }
+
+        function startFaceDetection() {
+            const video = document.getElementById('faceVideo');
+            const overlay = document.getElementById('faceOverlay');
+            
+            faceDetectionInterval = setInterval(() => {
+                if (video.videoWidth === 0 || video.videoHeight === 0) return;
+                
+                // Mock face detection
+                const mockFaceDetected = Math.random() > 0.3;
+                
+                if (mockFaceDetected) {
+                    const faceWidth = 120;
+                    const faceHeight = 140;
+                    const faceX = (video.videoWidth - faceWidth) / 2;
+                    const faceY = (video.videoHeight - faceHeight) / 2;
+                    
+                    updateFaceBox(overlay, faceX, faceY, faceWidth, faceHeight);
+                    updateStatus('face-status', 'success', 'Face detected');
+                    document.getElementById('verifyFace').disabled = false;
+                } else {
+                    overlay.innerHTML = '';
+                    updateStatus('face-status', 'warning', 'No face detected');
+                    document.getElementById('verifyFace').disabled = true;
+                }
+            }, 100);
+        }
+
+        function updateFaceBox(overlay, x, y, width, height) {
+            overlay.innerHTML = `<div class="face-box" style="left: ${x}px; top: ${y}px; width: ${width}px; height: ${height}px;"></div>`;
+        }
+
+        function updateStatus(statusId, type, text) {
+            const statusIcon = document.getElementById(statusId);
+            const statusText = document.getElementById(`${statusId}-text`);
+            
+            statusIcon.className = `status-icon status-${type}`;
+            statusIcon.textContent = type === 'success' ? '✓' : type === 'error' ? '✗' : type === 'warning' ? '⚠' : '!';
+            statusText.textContent = text;
+        }
+
+        async function verifyFace() {
+            const email = document.getElementById('faceLoginEmail').value.trim();
+            
+            if (!email) {
+                showAlert('Please enter your email address.', 'error');
+                return;
+            }
+            
+            if (!enrolledParents[email]) {
+                showAlert('No face data found for this email. Please complete face enrollment first.', 'error');
+                return;
+            }
+            
+            updateStatus('verification-status', 'pending', 'Verifying...');
+            
+            // Capture current face
+            const video = document.getElementById('faceVideo');
+            const canvas = document.getElementById('faceCanvas');
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0);
+            
+            // Mock face verification with delay
+            setTimeout(() => {
+                const verificationResult = performFaceVerification(email);
+                displayVerificationResult(verificationResult);
+            }, 2000);
+        }
+
+        function performFaceVerification(email) {
+            const enrolledParent = enrolledParents[email];
+            const baseConfidence = 0.4 + (Math.random() * 0.6);
+            const isMatch = baseConfidence > 0.75;
+            
+            return {
+                isMatch: isMatch,
+                confidence: baseConfidence,
+                parentName: enrolledParent.name,
+                email: email,
+                matchThreshold: 0.75
+            };
+        }
+
+        function displayVerificationResult(result) {
+            const resultDiv = document.getElementById('verificationResult');
+            const titleEl = document.getElementById('resultTitle');
+            const messageEl = document.getElementById('resultMessage');
+            const confidenceFill = document.getElementById('confidenceFill');
+            const confidenceText = document.getElementById('confidenceText');
+            
+            resultDiv.style.display = 'block';
+            
+            const confidencePercent = Math.round(result.confidence * 100);
+            confidenceFill.style.width = `${confidencePercent}%`;
+            confidenceText.textContent = `${confidencePercent}%`;
+            
+            if (result.isMatch) {
+                resultDiv.className = 'verification-result result-success';
+                titleEl.textContent = 'Verification Successful!';
+                messageEl.textContent = `Welcome back, ${result.parentName}! Face verification completed successfully.`;
+                
+                updateStatus('verification-status', 'success', 'Identity verified');
+                
+                document.getElementById('verifyFace').style.display = 'none';
+                document.getElementById('loginSuccess').style.display = 'block';
+                
+                showAlert('Face verification successful!', 'success');
+                
+            } else {
+                resultDiv.className = 'verification-result result-error';
+                titleEl.textContent = 'Verification Failed';
+                messageEl.textContent = 'Face verification failed. Please try again or use traditional login.';
+                
+                updateStatus('verification-status', 'error', 'Identity not verified');
+                showAlert('Face verification failed. Please ensure proper lighting and positioning.', 'error');
+            }
+        }
+
+        function loginSuccess() {
+            const email = document.getElementById('faceLoginEmail').value.trim();
+            const enrolledParent = enrolledParents[email];
+            
+            // Create user object from face login
+            currentUser = {
+                id: Object.keys(enrolledParents).indexOf(email) + 1,
+                email: email,
+                name: enrolledParent.name,
+                studentId: enrolledParent.studentId || 1
+            };
+            currentUserType = 'parent';
+            authToken = 'face-token-' + currentUser.id;
+            
+            stopFaceCamera();
+            hideModal();
+            showDashboard();
+            showToast(`Welcome ${enrolledParent.name}! Face login successful.`, 'success');
+        }
+
+        function stopFaceCamera() {
+            if (faceStream) {
+                faceStream.getTracks().forEach(track => track.stop());
+                faceStream = null;
+            }
+            
+            if (faceDetectionInterval) {
+                clearInterval(faceDetectionInterval);
+                faceDetectionInterval = null;
+            }
+            
+            const video = document.getElementById('faceVideo');
+            video.style.display = 'none';
+            
+            // Reset face login UI
+            document.getElementById('startFaceCamera').style.display = 'block';
+            document.getElementById('verifyFace').style.display = 'none';
+            document.getElementById('loginSuccess').style.display = 'none';
+            
+            updateStatus('camera-status', 'pending', 'Camera not initialized');
+            updateStatus('face-status', 'pending', 'No face detected');
+            updateStatus('verification-status', 'pending', 'Waiting for verification');
+        }
+
+        // Dashboard Functions
+        function showDashboard() {
+            heroSection.style.display = 'none';
+            featuresSection.style.display = 'none';
+            dashboardSection.style.display = 'block';
+            
+            // Update UI based on user type
+            document.getElementById('userEmailSpan').textContent = currentUser.email;
+            document.getElementById('userRole').textContent = currentUserType === 'parent' ? 'Parent' : 'Staff';
+            
+            if (currentUserType === 'staff') {
+                document.getElementById('dashboardTitle').textContent = 'Staff Dashboard';
+                document.getElementById('dashboardDescription').textContent = 'Manage student records and academic data';
+                document.getElementById('dashboardHeaderTitle').textContent = 'Staff Dashboard';
+                document.getElementById('manageTab').style.display = 'block';
+                document.getElementById('userRole').style.background = 'var(--gradient-accent)';
+            } else {
+                document.getElementById('dashboardTitle').textContent = 'Parent Dashboard';
+                document.getElementById('dashboardDescription').textContent = "Monitor your child's academic progress";
+                document.getElementById('dashboardHeaderTitle').textContent = 'Parent Dashboard';
+                document.getElementById('manageTab').style.display = 'none';
+                document.getElementById('userRole').style.background = 'rgba(255, 255, 255, 0.2)';
+            }
+            
+            loadTabContent('overview');
+        }
+
+        function loadTabContent(tab) {
+            const content = document.getElementById('dashboardContent');
+            
+            switch(tab) {
+                case 'overview':
+                    if (currentUserType === 'parent') {
+                        loadParentOverview(content);
+                    } else {
+                        loadStaffOverview(content);
+                    }
+                    break;
+                case 'academic':
+                    loadAcademicContent(content);
+                    break;
+                case 'attendance':
+                    loadAttendanceContent(content);
+                    break;
+                case 'notifications':
+                    loadNotificationsContent(content);
+                    break;
+                case 'messages':
+                    loadMessagesContent(content);
+                    break;
+                case 'manage':
+                    if (currentUserType === 'staff') {
+                        loadStudentManagement(content);
+                    }
+                    break;
+                default:
+                    content.innerHTML = '<p>Content not found.</p>';
+            }
+        }
+
+        function loadParentOverview(content) {
+            const student = mockStudents.find(s => s.id === currentUser.studentId);
+            if (!student) {
+                content.innerHTML = '<div class="dashboard-card"><p>No student found</p></div>';
+                return;
+            }
+            
+            const averageGrade = calculateAverageGrade(student.grades);
+            content.innerHTML = `
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-pie"></i> Overview</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">${student.attendance}%</div>
+                            <div class="stat-label">Attendance</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${averageGrade}%</div>
+                            <div class="stat-label">Average Grade</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">2</div>
+                            <div class="stat-label">Pending Assignments</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Upcoming Events</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-user-graduate"></i> Student Information</h3>
+                    <p><strong>Name:</strong> ${student.name}</p>
+                    <p><strong>Grade:</strong> ${student.grade}</p>
+                    <p><strong>Class:</strong> ${student.class}</p>
+                    <p><strong>Student ID:</strong> ${student.id}</p>
+                </div>
+            `;
+        }
+
+        function loadStaffOverview(content) {
+            const totalStudents = mockStudents.length;
+            const averageAttendance = Math.round(mockStudents.reduce((sum, student) => sum + student.attendance, 0) / totalStudents);
+            content.innerHTML = `
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-chart-pie"></i> Overview</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-value">${totalStudents}</div>
+                            <div class="stat-label">Total Students</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">${averageAttendance}%</div>
+                            <div class="stat-label">Average Attendance</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Pending Assignments</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">3</div>
+                            <div class="stat-label">Upcoming Events</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-tasks"></i> Quick Actions</h3>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                        <button class="btn btn-primary" onclick="loadTabContent('manage')">
+                            <i class="fas fa-users"></i> Manage Students
+                        </button>
+                        <button class="btn btn-success">
+                            <i class="fas fa-calendar-plus"></i> Schedule Meeting
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function calculateAverageGrade(grades) {
+            const values = Object.values(grades);
+            return Math.round(values.reduce((sum, grade) => sum + grade, 0) / values.length);
+        }
+
+        function loadAcademicContent(content) {
+            content.innerHTML = `
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-book"></i> Academic Performance</h3>
+                    <p>Academic content will be displayed here.</p>
+                </div>
+            `;
+        }
+
+        function loadAttendanceContent(content) {
+            content.innerHTML = `
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-calendar-check"></i> Attendance Record</h3>
+                    <p>Attendance content will be displayed here.</p>
+                </div>
+            `;
+        }
+
+        function loadNotificationsContent(content) {
+            content.innerHTML = `
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-bell"></i> Notifications</h3>
+                    <p>Notification content will be displayed here.</p>
+                </div>
+            `;
+        }
+
+        function loadMessagesContent(content) {
+            content.innerHTML = `
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-envelope"></i> Messages</h3>
+                    <p>Message content will be displayed here.</p>
+                </div>
+            `;
+        }
+
+        function loadStudentManagement(content) {
+            content.innerHTML = `
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-users"></i> Manage Students</h3>
+                    <p>Student management content will be displayed here.</p>
+                </div>
+            `;
+        }
+
+        // Utility Functions
+        function showToast(message, type) {
+            const toastContainer = document.querySelector('.toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            toastContainer.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 4000);
+        }
+
+        function showAlert(message, type) {
+            const existingAlert = document.querySelector('.alert');
+            if (existingAlert) {
+                existingAlert.remove();
+            }
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${type}`;
+            alert.innerHTML = `${type === 'success' ? '✓' : type === 'error' ? '✗' : 'ℹ'} ${message}`;
+
+            const modalContent = document.querySelector('.modal-content');
+            if (modalContent) {
+                modalContent.insertBefore(alert, modalContent.firstChild);
+                setTimeout(() => {
+                    if (alert.parentNode) {
+                        alert.remove();
+                    }
+                }, 5000);
+            }
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            stopFaceCamera();
+        });
+    </script>
+</body>
+</html>

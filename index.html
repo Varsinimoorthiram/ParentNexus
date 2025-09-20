@@ -1,0 +1,3362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EduTrack - Smart Education System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        html, body {
+  margin: 0;
+  padding: 0;
+}
+
+       :root {
+    --primary: #4361ee;
+    --primary-dark: #3a56d4;
+    --primary-light: #4895ef;
+    --secondary: #7209b7;
+    --secondary-light: #b5179e;
+    --accent: #f72585;
+    --accent-light: #ff70a6;
+    --success: #4cc9f0;
+    --success-light: #56cfe1;
+    --warning: #f9c74f;
+    --warning-dark: #f8961e;
+    --danger: #f94144;
+    --danger-light: #f3722c;
+    --light: #f8f9fa;
+    --dark: #212529;
+    --gray: #6c757d;
+    --border-color: #dee2e6;
+    /* New gradient colors */
+    --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--secondary-light) 0%, var(--accent) 100%);
+    --gradient-accent: linear-gradient(135deg, var(--accent-light) 0%, var(--warning) 100%);
+    --gradient-success: linear-gradient(135deg, var(--success) 0%, var(--primary-light) 100%);
+    /* Glassmorphism effect */
+    --glass-bg: rgba(255, 255, 255, 0.15);
+    --glass-border: rgba(255, 255, 255, 0.18);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    --sidebar-width: 250px;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(120deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: var(--dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+/* Animated background elements */
+.background-shapes {
+    position: fixed;
+    top: 0;          /* Add this line */
+    left: 0;         /* Add this line */
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.2;
+}
+.shape-1 {
+    width: 500px;
+    height: 500px;
+    background: var(--primary);
+    top: -250px;
+    left: -250px;
+    filter: blur(40px);
+}
+.shape-2 {
+    width: 400px;
+    height: 400px;
+    background: var(--secondary);
+    bottom: -200px;
+    right: -200px;
+    filter: blur(40px);
+}
+.shape-3 {
+    width: 300px;
+    height: 300px;
+    background: var(--accent);
+    top: 50%;
+    left: 70%;
+    filter: blur(40px);
+}
+/* Header and Navigation */
+.header {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    position: relative;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+  margin-top: 0;
+  top: 0;
+}
+
+
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+.logo i {
+    font-size: 2rem;
+    color: white;
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: pulse 2s infinite;
+}
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.auth-buttons {
+    display: flex;
+    gap: 1rem;
+}
+.lang-select {
+    padding: 0.5rem 1rem;
+    border-radius: 30px;
+    border: 2px solid white;
+    background: var(--gradient-primary);
+    color: white;
+    font-size: 0.95rem;
+    font-weight: 500;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+}
+.lang-select:hover {
+    background: var(--gradient-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(114, 9, 183, 0.4);
+}
+.lang-select option {
+    color: var(--dark);
+    background: white;
+    font-weight: 500;
+}
+.btn {
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    border: none;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: 0.5s;
+}
+.btn:hover::before {
+    left: 100%;
+}
+.btn-primary {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 4px 15px rgba(67, 97, 238, 0.3);
+}
+.btn-primary:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(67, 97, 238, 0.4);
+}
+.btn-outline {
+    background-color: transparent;
+    border: 2px solid white;
+    color: white;
+}
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(255, 255, 255, 0.2);
+}
+.btn-staff {
+    background: var(--gradient-accent);
+    color: white;
+    border: none;
+}
+/* Hero Section */
+.hero {
+    padding: 6rem 2rem;
+    background: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-primary);
+    opacity: 0.85;
+}
+.hero-content {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    z-index: 2;
+}
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    animation: fadeInUp 1s ease;
+}
+.hero p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    opacity: 0.9;
+    animation: fadeInUp 1s ease 0.2s;
+    animation-fill-mode: both;
+}
+#getStartedBtn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    animation: fadeInUp 1s ease 0.4s;
+    animation-fill-mode: both;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* Features Section */
+.features {
+    padding: 6rem 2rem;
+    background: white;
+    position: relative;
+}
+.section-title {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+.section-title h2 {
+    font-size: 2.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--gradient-primary);
+    border-radius: 2px;
+}
+.section-title p {
+    color: var(--gray);
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.feature-card {
+    background: white;
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    box-shadow: var(--card-shadow);
+    text-align: center;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-primary);
+}
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+.feature-card i {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.feature-card h3 {
+    margin-bottom: 1rem;
+    color: var(--dark);
+    font-size: 1.4rem;
+}
+.feature-card p {
+    color: var(--gray);
+    line-height: 1.7;
+}
+/* Dashboard Preview */
+.dashboard-preview {
+    padding: 6rem 2rem;
+    background: linear-gradient(120deg, #f5f7fa 0%, #c3cfe2 100%);
+    position: relative;
+}
+.dashboard-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transform: perspective(1000px) rotateX(5deg);
+    transition: transform 0.5s ease;
+}
+.dashboard-container:hover {
+    transform: perspective(1000px) rotateX(0);
+}
+.dashboard-header {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.user-role {
+    padding: 0.3rem 0.8rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+.dashboard-nav {
+    display: flex;
+    gap: 0;
+    background: #f1f3f9;
+    padding: 0;
+    overflow-x: auto;
+}
+.nav-item {
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    position: relative;
+    white-space: nowrap;
+}
+.nav-item:not(.active):hover {
+    background: rgba(67, 97, 238, 0.1);
+    color: var(--primary);
+}
+.nav-item.active {
+    background: var(--gradient-primary);
+    color: white;
+}
+.nav-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--accent);
+}
+.dashboard-content {
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    min-height: 400px;
+}
+.dashboard-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.8rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+.dashboard-card h3 {
+    margin-bottom: 1.2rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: 1.3rem;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+.stat-item {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f5 100%);
+    padding: 1.2rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+.stat-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: var(--gradient-primary);
+}
+.stat-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.07);
+}
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.5rem;
+}
+.stat-label {
+    color: var(--gray);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+/* Staff specific styles */
+.student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+.student-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-left: 4px solid var(--primary);
+    transition: all 0.3s ease;
+}
+.student-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.student-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1rem;
+}
+.student-info h4 {
+    color: var(--dark);
+    margin-bottom: 0.3rem;
+}
+.student-info p {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+.student-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+.btn-small {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: 20px;
+}
+.form-container {
+    background: white;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+.form-group label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: var(--dark);
+}
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 0.8rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+/* Login Type Selection */
+.login-type-selection {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.login-type-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+.login-type-btn {
+    padding: 1rem 2rem;
+    border: 2px solid var(--primary);
+    background: white;
+    color: var(--primary);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+.login-type-btn.active {
+    background: var(--gradient-primary);
+    color: white;
+    border-color: transparent;
+}
+.login-type-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+}
+/* Modal Styles */
+.modal {
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+.modal.show {
+    opacity: 1;
+    visibility: visible;
+}
+.modal-content {
+    background: white;
+    margin: auto;
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    transform: translateY(30px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+.modal.show .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+.close {
+    color: #aaa;
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.close:hover,
+.close:focus {
+    color: var(--accent);
+    transform: rotate(90deg);
+}
+.modal h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+.modal input,
+.modal select {
+    padding: 0.8rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+.modal input:focus,
+.modal select:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+}
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .hero h1 {
+        font-size: 2.8rem;
+    }
+    .dashboard-content {
+        grid-template-columns: 1fr;
+    }
+    .student-grid {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    .hero {
+        padding: 4rem 1rem;
+    }
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    .hero p {
+        font-size: 1.1rem;
+    }
+    .features, .dashboard-preview {
+        padding: 4rem 1rem;
+    }
+    .dashboard-nav {
+        overflow-x: auto;
+        padding: 0;
+    }
+    .nav-item {
+        padding: 1rem;
+    }
+    .login-type-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+@media (max-width: 480px) {
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    .section-title h2 {
+        font-size: 2rem;
+    }
+    .feature-card {
+        padding: 1.5rem 1rem;
+    }
+    .dashboard-content {
+        padding: 1.5rem;
+    }
+    .modal-content {
+        padding: 1.5rem;
+    }
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+/* Animation for stats */
+@keyframes countUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.stat-item {
+    animation: countUp 0.6s ease forwards;
+}
+.stat-item:nth-child(1) { animation-delay: 0.1s; }
+.stat-item:nth-child(2) { animation-delay: 0.2s; }
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+/* Additional styles for student management */
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.btn-success {
+    background: var(--gradient-success);
+    color: white;
+}
+.btn-danger {
+    background: var(--gradient-secondary);
+    color: white;
+}
+.assignment-list, .event-list {
+    list-style: none;
+    padding: 0;
+}
+.assignment-item, .event-item {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.assignment-item:last-child, .event-item:last-child {
+    border-bottom: none;
+}
+.assignment-status {
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+.status-submitted {
+    background-color: #e7f4e4;
+    color: #2e7d32;
+}
+.status-pending {
+    background-color: #fff8e1;
+    color: #f57c00;
+}
+.status-late {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+/* Attendance calendar */
+.attendance-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+}
+.calendar-day {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-weight: 500;
+}
+.day-present {
+    background-color: #e7f4e4;
+    color: #2e7d32;
+}
+.day-absent {
+    background-color: #ffebee;
+    color: #d32f2f;
+}
+.day-holiday {
+    background-color: #e3f2fd;
+    color: #1565c0;
+}
+/* Grade distribution chart */
+.grade-chart {
+    display: flex;
+    align-items: flex-end;
+    height: 200px;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+.chart-bar {
+    flex: 1;
+    background: var(--gradient-primary);
+    border-radius: 8px 8px 0 0;
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+.chart-label {
+    position: absolute;
+    bottom: -25px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+.chart-value {
+    position: absolute;
+    top: -25px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+/* Notification preferences */
+.preference-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background: var(--gradient-primary);
+}
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+/* Message center */
+.message-list {
+    list-style: none;
+    padding: 0;
+}
+.message-item {
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    gap: 1rem;
+}
+.message-item.unread {
+    background-color: #e3f2fd;
+    border-left: 4px solid var(--primary);
+}
+.message-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gradient-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+}
+.message-content {
+    flex: 1;
+}
+.message-sender {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+.message-preview {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+.message-time {
+    font-size: 0.8rem;
+    color: var(--gray);
+}
+/* Student edit form */
+.edit-student-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+/* Loading spinner */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s ease-in-out infinite;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+/* Toast notifications */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+.toast {
+    padding: 1rem 1.5rem;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    animation: slideIn 0.3s ease;
+}
+.toast.success {
+    background: var(--success);
+}
+.toast.error {
+    background: var(--danger);
+}
+.toast.warning {
+    background: var(--warning);
+}
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+/* Tab content animations */
+.tab-content {
+    animation: fadeIn 0.5s ease;
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Video Conference Styles */
+.video-conference-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    min-height: 500px;
+}
+.video-conference-container #root {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+}
+#pre-join {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    transition: opacity 0.5s ease;
+    display: none;
+}
+.join-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+}
+.join-container h1 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 28px;
+    color: #fff;
+}
+.join-container p {
+    margin-bottom: 25px;
+    color: #e0e0e0;
+    line-height: 1.5;
+}
+.room-info {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+.room-info p {
+    margin: 8px 0;
+    display: flex;
+    justify-content: space-between;
+}
+.room-info span {
+    font-weight: 600;
+    color: #4fc3f7;
+}
+.settings-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+.option-toggle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.option-toggle label {
+    margin-top: 8px;
+    font-size: 14px;
+}
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+input:checked + .slider {
+    background-color: #4fc3f7;
+}
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+.join-btn {
+    background: #4fc3f7;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    width: 100%;
+}
+.join-btn:hover {
+    background: #29b6f6;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(41, 182, 246, 0.4);
+}
+.loading {
+    display: none;
+    margin-top: 20px;
+}
+.loading-dots {
+    display: flex;
+    justify-content: center;
+}
+.loading-dots div {
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    background-color: #4fc3f7;
+    border-radius: 50%;
+    animation: bounce 1.5s infinite ease-in-out;
+}
+.loading-dots div:nth-child(2) {
+    animation-delay: 0.2s;
+}
+.loading-dots div:nth-child(3) {
+    animation-delay: 0.4s;
+}
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+.permission-status {
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+}
+.permission-status.granted {
+    color: #a5d6a7;
+}
+.permission-status.denied {
+    color: #ef9a9a;
+}
+.camera-preview {
+    width: 160px;
+    height: 120px;
+    background: #222;
+    border-radius: 8px;
+    margin: 15px auto;
+    overflow: hidden;
+    position: relative;
+}
+.camera-preview video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.camera-preview .no-camera {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    color: #888;
+}
+@media (max-width: 768px) {
+    .join-container {
+        width: 95%;
+        padding: 20px;
+    }
+    .settings-options {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <!-- Toast Notifications -->
+    <div class="toast-container"></div>
+    <div id="zego-container" style="width:100%; height:6px;"></div>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EduTrack</span>
+        </div>
+        <div class="header-actions">
+            <select id="languageSwitcher" class="lang-select">
+                <option value="en">English</option>
+                <option value="ta">தமிழ்</option>
+                <option value="hi">हिन्दी</option>
+            </select>
+            <div class="auth-buttons">
+                <button class="btn btn-outline" id="parentLoginBtn">Parent Login</button>
+                <button class="btn btn-staff" id="staffLoginBtn">Staff Login</button>
+                <button class="btn btn-primary" id="registerBtn">Register</button>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 id="heroTitle">ParentNexus-bridging Parent and Teacher</h1>
+            <p id="heroDesc">Connecting parents, students, and educators through secure, real-time communication and comprehensive academic tracking.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                <button class="btn btn-primary" id="getStartedParentBtn">Parent Portal</button>
+                <button class="btn btn-outline" id="getStartedStaffBtn">Staff Portal</button>
+            </div>
+        </div>
+    </section>
+    <!-- Features Section -->
+    <section class="features">
+        <div class="section-title">
+            <h2 id="featuresTitle">Platform Features</h2>
+            <p id="featuresDesc">Comprehensive tools for modern education management with advanced security and communication features</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-chart-line"></i>
+                <h3 id="feature1">Real-time Academic Tracking</h3>
+                <p id="feature1desc">Monitor grades, assignments, and academic progress with instant updates and detailed analytics</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-video"></i>
+                <h3 id="feature2">Video Conferencing</h3>
+                <p id="feature2desc">Secure parent-teacher meetings with built-in scheduling and recording capabilities</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3 id="feature3">Face Recognition Security</h3>
+                <p id="feature3desc">Advanced biometric authentication ensuring only authorized access to student data</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-globe"></i>
+                <h3 id="feature4">Multi-Language Support</h3>
+                <p id="feature4desc">Interface available in multiple languages for diverse parent communities</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-bell"></i>
+                <h3 id="feature5">Smart Notifications</h3>
+                <p id="feature5desc">Instant alerts via SMS, email, and push notifications for important updates</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-calendar-check"></i>
+                <h3 id="feature6">Attendance Monitoring</h3>
+                <p id="feature6desc">Real-time attendance tracking with automated parent notifications</p>
+            </div>
+        </div>
+    </section>
+    <!-- Dashboard Preview -->
+    <section class="dashboard-preview" id="dashboardSection" style="display:none;">
+        <div class="section-title">
+            <h2 id="dashboardTitle">Dashboard</h2>
+            <p id="dashboardDescription">Manage and monitor educational activities</p>
+        </div>
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <div class="user-info">
+                    <h3 id="dashboardHeaderTitle">Dashboard</h3>
+                    <span class="user-role" id="userRole">Parent</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span id="userEmailSpan">Not logged in</span>
+                    <button class="btn btn-outline" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+            <div class="dashboard-nav">
+                <div class="nav-item active" data-tab="overview">Overview</div>
+                <div class="nav-item" data-tab="academic">Academic</div>
+                <div class="nav-item" data-tab="attendance">Attendance</div>
+                <div class="nav-item" data-tab="notifications">Notifications</div>
+                <div class="nav-item" data-tab="messages">Messages</div>
+                <div class="nav-item" data-tab="videocall">Video Conference</div>
+                <div class="nav-item" id="manageTab" data-tab="manage" style="display:none;">Manage Students</div>
+            </div>
+            <div class="dashboard-content" id="dashboardContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </section>
+    <!-- Login/Register Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <!-- Login Type Selection -->
+            <div id="loginTypeSelection" class="login-type-selection">
+                <h2>Select Login Type</h2>
+                <div class="login-type-buttons">
+                    <button class="login-type-btn active" id="parentTypeBtn">
+                        <i class="fas fa-user-friends"></i>
+                        <div>Parent Login</div>
+                    </button>
+                    <button class="login-type-btn" id="staffTypeBtn">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <div>Staff Login</div>
+                    </button>
+                </div>
+            </div>
+            <!-- Parent Login Form -->
+            <div id="parentLoginForm" style="display:none;">
+                <h2>Parent Login</h2>
+                <form id="formParentLogin">
+                    <label for="parentLoginEmail">Email</label>
+                    <input type="email" id="parentLoginEmail" name="email" required />
+                    <label for="parentLoginPassword">Password</label>
+                    <input type="password" id="parentLoginPassword" name="password" required />
+                    <button type="submit" class="btn btn-primary">Login as Parent</button>
+                </form>
+            </div>
+            <!-- Staff Login Form -->
+            <div id="staffLoginForm" style="display:none;">
+                <h2>Staff Login</h2>
+                <form id="formStaffLogin">
+                    <label for="staffLoginEmail">Staff Email</label>
+                    <input type="email" id="staffLoginEmail" name="email" required />
+                    <label for="staffLoginPassword">Password</label>
+                    <input type="password" id="staffLoginPassword" name="password" required />
+                    <label for="staffId">Staff ID</label>
+                    <input type="text" id="staffId" name="staffId" required />
+                    <button type="submit" class="btn btn-staff">Login as Staff</button>
+                </form>
+            </div>
+            <!-- Register Form -->
+            <div id="registerForm" style="display:none;">
+                <h2>Parent Registration</h2>
+                <form id="formRegister">
+                    <label for="registerName">Full Name</label>
+                    <input type="text" id="registerName" name="name" required />
+                    <label for="registerEmail">Email</label>
+                    <input type="email" id="registerEmail" name="email" required />
+                    <label for="registerPassword">Password</label>
+                    <input type="password" id="registerPassword" name="password" required />
+                    <label for="registerStudentId">Student ID</label>
+                    <input type="text" id="registerStudentId" name="studentId" required />
+                    <label for="registerPhone">Phone Number</label>
+                    <input type="tel" id="registerPhone" name="phone" required />
+                    <button type="submit" class="btn btn-primary">Register</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <!-- Student Edit Modal -->
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="studentModalTitle">Edit Student</h2>
+            <form id="studentForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">Name</label>
+                        <input type="text" id="studentName" name="name" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="studentGrade">Grade</label>
+                        <input type="text" id="studentGrade" name="grade" required />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentClass">Class</label>
+                        <input type="text" id="studentClass" name="class" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="studentAttendance">Attendance (%)</label>
+                        <input type="number" id="studentAttendance" name="attendance" min="0" max="100" required />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentMath">Math Grade</label>
+                        <input type="number" id="studentMath" name="math" min="0" max="100" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="studentScience">Science Grade</label>
+                        <input type="number" id="studentScience" name="science" min="0" max="100" required />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentEnglish">English Grade</label>
+                        <input type="number" id="studentEnglish" name="english" min="0" max-="100" required />
+                    </div>
+                    <div class="form-group">
+                        <label for="studentHistory">History Grade</label>
+                        <input type="number" id="studentHistory" name="history" min="0" max="100" required />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Video Conference Pre-join Screen -->
+    <div id="pre-join">
+        <div class="join-container">
+            <h1>Video Conference</h1>
+            <p>You're about to join a video conference. Check your settings and click Join when ready.</p>
+            <div class="room-info">
+                <p>Room ID: <span id="room-id-display"></span></p>
+                <p>User ID: <span id="user-id-display"></span></p>
+                <p>Username: <span id="username-display"></span></p>
+            </div>
+            <div class="camera-preview" id="camera-preview">
+                <div class="no-camera">Camera preview</div>
+            </div>
+            <div class="settings-options">
+                <div class="option-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="mic-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <label for="mic-toggle">Microphone</label>
+                </div>
+                <div class="option-toggle">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="camera-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <label for="camera-toggle">Camera</label>
+                </div>
+            </div>
+            <div id="permission-status" class="permission-status"></div>
+            <button class="join-btn" id="join-button">Join Meeting</button>
+            <div class="loading" id="loading-indicator">
+                <div class="loading-dots">
+                    <div></div>
+                    <div></div>
+                    <div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js"></script>
+
+    // ZEGOCLOUD Configuration
+    const appID = 266235650;
+    const serverSecret = "4370245a0de72b915f561c03bdb79710";
+    let cameraPermissionRequested = false;
+   
+    <script>
+    // DOM Elements
+    const parentLoginBtn = document.getElementById('parentLoginBtn');
+    const staffLoginBtn = document.getElementById('staffLoginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const getStartedParentBtn = document.getElementById('getStartedParentBtn');
+    const getStartedStaffBtn = document.getElementById('getStartedStaffBtn');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const authModal = document.getElementById('authModal');
+    const studentModal = document.getElementById('studentModal');
+    const closeModal = document.querySelectorAll('.close');
+    const languageSwitcher = document.getElementById('languageSwitcher');
+    // Forms
+    const loginTypeSelection = document.getElementById('loginTypeSelection');
+    const parentLoginForm = document.getElementById('parentLoginForm');
+    const staffLoginForm = document.getElementById('staffLoginForm');
+    const registerForm = document.getElementById('registerForm');
+    const formParentLogin = document.getElementById('formParentLogin');
+    const formStaffLogin = document.getElementById('formStaffLogin');
+    const formRegister = document.getElementById('formRegister');
+    const studentForm = document.getElementById('studentForm');
+    // Login type buttons
+    const parentTypeBtn = document.getElementById('parentTypeBtn');
+    const staffTypeBtn = document.getElementById('staffTypeBtn');
+    // Dashboard elements
+    const dashboardSection = document.getElementById('dashboardSection');
+    const dashboardContent = document.getElementById('dashboardContent');
+    const navItems = document.querySelectorAll('.nav-item');
+    const userEmailSpan = document.getElementById('userEmailSpan');
+    const userRole = document.getElementById('userRole');
+    const dashboardTitle = document.getElementById('dashboardTitle');
+    const dashboardDescription = document.getElementById('dashboardDescription');
+    const dashboardHeaderTitle = document.getElementById('dashboardHeaderTitle');
+    const manageTab = document.getElementById('manageTab');
+    // Video Conference Elements
+    const preJoinScreen = document.getElementById('pre-join');
+    const roomIdDisplay = document.getElementById('room-id-display');
+    const userIdDisplay = document.getElementById('user-id-display');
+    const usernameDisplay = document.getElementById('username-display');
+    const micToggle = document.getElementById('mic-toggle');
+    const cameraToggle = document.getElementById('camera-toggle');
+    const joinButton = document.getElementById('join-button');
+    const loadingIndicator = document.getElementById('loading-indicator');
+    const permissionStatus = document.getElementById('permission-status');
+    // State variables
+    let authToken = null;
+    let currentUser = null;
+    let currentUserType = 'parent'; // 'parent' or 'staff'
+    let currentStudentId = null;
+    let editingStudentId = null;
+    // Video Conference variables
+    let cameraPermissionGranted = false;
+    let cameraStream = null;
+    // ZEGOCLOUD Configuration
+
+    // ZEGOCLOUD Configuration
+    const appID = 266235650;
+    const serverSecret = "4370245a0de72b915f561c03bdb79710";
+
+    // Mock data
+    const mockStudents = [
+        {
+            id: 1,
+            name: 'Emily Johnson',
+            grade: '10th Grade',
+            class: '10-A',
+            parentId: 1,
+            attendance: 95,
+            grades: { math: 90, science: 88, english: 91, history: 85 },
+            assignments: [
+                { id: 1, subject: 'Math', title: 'Algebra Problems', dueDate: '2023-11-15', status: 'submitted' },
+                { id: 2, subject: 'Science', title: 'Physics Lab Report', dueDate: '2023-11-20', status: 'pending' }
+            ],
+            events: [
+                { id: 1, title: 'Parent-Teacher Meeting', date: '2023-10-15' },
+                { id: 2, title: 'Science Fair', date: '2023-10-22' },
+                { id: 3, title: 'Mid-Term Exams', date: '2023-11-05' }
+            ]
+        },
+        {
+            id: 2,
+            name: 'John Smith',
+            grade: '9th Grade',
+            class: '9-B',
+            parentId: 2,
+            attendance: 88,
+            grades: { math: 85, science: 92, english: 87, history: 89 },
+            assignments: [
+                { id: 3, subject: 'History', title: 'World War II Essay', dueDate: '2023-11-10', status: 'submitted' }
+            ],
+            events: [
+                { id: 1, title: 'Parent-Teacher Meeting', date: '2023-10-15' },
+                { id: 4, title: 'Sports Day', date: '2023-10-25' }
+            ]
+        },
+        {
+            id: 3,
+            name: 'Sarah Davis',
+            grade: '11th Grade',
+            class: '11-A',
+            parentId: 3,
+            attendance: 92,
+            grades: { math: 94, science: 89, english: 88, history: 91 },
+            assignments: [
+                { id: 4, subject: 'English', title: 'Shakespeare Analysis', dueDate: '2023-11-12', status: 'late' }
+            ],
+            events: [
+                { id: 1, title: 'Parent-Teacher Meeting', date: '2023-10-15' },
+                { id: 5, title: 'College Counseling', date: '2023-10-30' }
+            ]
+        }
+    ];
+    const mockStaffMembers = [
+        {
+            id: 101,
+            email: 'teacher@school.edu',
+            password: 'password',
+            staffId: 'T1001',
+            name: 'Dr. Michael Brown',
+            department: 'Mathematics'
+        },
+        {
+            id: 102,
+            email: 'admin@school.edu',
+            password: 'password',
+            staffId: 'A1001',
+            name: 'Ms. Jennifer Wilson',
+            department: 'Administration'
+        }
+    ];
+    const mockParents = [
+        {
+            id: 1,
+            email: 'parent1@example.com',
+            password: 'password',
+            name: 'Sarah Johnson',
+            studentId: 1,
+            phone: '555-123-4567'
+        },
+        {
+            id: 2,
+            email: 'parent2@example.com',
+            password: 'password',
+            name: 'Robert Smith',
+            studentId: 2,
+            phone: '555-234-5678'
+        },
+        {
+            id: 3,
+            email: 'parent3@example.com',
+            password: 'password',
+            name: 'Lisa Davis',
+            studentId: 3,
+            phone: '555-345-6789'
+        }
+    ];
+    // Language translations
+    const translations = {
+        en: {
+            heroTitle: "ParentNexus - Bridging Parents and Teachers",
+            heroDesc: "Connecting parents, students, and educators through secure, real-time communication and comprehensive academic tracking.",
+            featuresTitle: "Platform Features",
+            featuresDesc: "Comprehensive tools for modern education management with advanced security and communication features",
+            feature1: "Real-time Academic Tracking",
+            feature1desc: "Monitor grades, assignments, and academic progress with instant updates and detailed analytics",
+            feature2: "Video Conferencing",
+            feature2desc: "Secure parent-teacher meetings with built-in scheduling and recording capabilities",
+            feature3: "Face Recognition Security",
+            feature3desc: "Advanced biometric authentication ensuring only authorized access to student data",
+            feature4: "Multi-Language Support",
+            feature4desc: "Interface available in multiple languages for diverse parent communities",
+            feature5: "Smart Notifications",
+            feature5desc: "Instant alerts via SMS, email, and push notifications for important updates",
+            feature6: "Attendance Monitoring",
+            feature6desc: "Real-time attendance tracking with automated parent notifications",
+            dashboardTitle: "Dashboard",
+            dashboardDescription: "Manage and monitor educational activities",
+            parentLogin: "Parent Login",
+            staffLogin: "Staff Login",
+            register: "Register",
+            parentPortal: "Parent Portal",
+            staffPortal: "Staff Portal",
+            // Dashboard content translations
+            overview: "Overview",
+            academic: "Academic",
+            attendance: "Attendance",
+            notifications: "Notifications",
+            messages: "Messages",
+            videocall: "Video Conference",
+            manageStudents: "Manage Students",
+            studentInformation: "Student Information",
+            academicPerformance: "Academic Performance",
+            attendanceRecord: "Attendance Record",
+            name: "Name",
+            grade: "Grade",
+            class: "Class",
+            studentId: "Student ID",
+            mathematics: "Mathematics",
+            science: "Science",
+            english: "English",
+            history: "History",
+            overallAttendance: "Overall Attendance",
+            daysPresent: "Days Present",
+            daysAbsent: "Days Absent",
+            lastUpdated: "Last Updated",
+            pendingAssignments: "Pending Assignments",
+            upcomingEvents: "Upcoming Events",
+            noNewMessages: "No new messages.",
+            parentTeacherMeeting: "Parent-Teacher Meeting on Oct 15, 2023",
+            scienceFair: "Science Fair on Oct 22, 2023",
+            midTermExams: "Mid-Term Exams Nov 5-9, 2023",
+            viewDetails: "View Details",
+            edit: "Edit",
+            logout: "Logout",
+            parent: "Parent",
+            staff: "Staff",
+            addStudent: "Add Student",
+            noStudents: "No students found",
+            averageGrade: "Average Grade",
+            assignments: "Assignments",
+            events: "Events",
+            subject: "Subject",
+            title: "Title",
+            dueDate: "Due Date",
+            status: "Status",
+            submitted: "Submitted",
+            pending: "Pending",
+            late: "Late",
+            date: "Date",
+            actions: "Actions",
+            save: "Save",
+            cancel: "Cancel",
+            delete: "Delete",
+            confirmDelete: "Are you sure you want to delete this student?",
+            studentAdded: "Student added successfully",
+            studentUpdated: "Student updated successfully",
+            studentDeleted: "Student deleted successfully",
+            operationFailed: "Operation failed. Please try again.",
+            noAssignments: "No assignments due",
+            noEvents: "No upcoming events",
+            startVideoConference: "Start Video Conference",
+            joinVideoConference: "Join Video Conference",
+            enterRoomId: "Enter Room ID to Join",
+            roomID: "Room ID",
+            generateMeetingLink: "Generate Meeting Link",
+            meetingLinkGenerated: "Meeting Link Generated",
+            copyLink: "Copy Link",
+            linkCopied: "Link Copied to Clipboard"
+        },
+        ta: {
+            heroTitle: "புத்திசாலித்தனமான கல்வி கண்காணிப்பு அமைப்பு",
+            heroDesc: "பாதுகாப்பான, நிகழ்நேர தகவல்தொடர்பு மற்றும் விரிவான கல்வி கண்காணிப்பு மூலம் பெற்றோர்கள், மாணவர்கள் மற்றும் கல்வியாளர்களை இணைத்தல்",
+            featuresTitle: "மேடை அம்சங்கள்",
+            featuresDesc: "நவீன கல்வி மேலாண்மைக்கான விரிவான கருவிகள் மேம்பட்ட பாதுகாப்பு மற்றும் தகவல்தொடர்பு அம்சங்களுடன்",
+            feature1: "நிகழ்நேர கல்வி கண்காணிப்பு",
+            feature1desc: "கண்காணிப்பு தரங்கள், பணிகள் மற்றும் கல்வி முன்னேற்றம் உடனடி புதுப்பிப்புகள் மற்றும் விரிவான பகுப்பாய்வுகளுடன்",
+            feature2: "வீடியோ மாநாட்டு",
+            feature2desc: "பெற்றோர்-ஆசிரியர் சந்திப்புகளை உள்ளமைக்கப்பட்ட திட்டமிடல் மற்றும் பதிவு திறன்களுடன் பாதுகாக்கவும்",
+            feature3: "முக அங்கீகார பாதுகாப்பு",
+            feature3desc: "மாணவர் தரவுகளுக்கு அங்கீகரிக்கப்பட்ட அணுகல் மட்டுமே உறுதி செய்யும் மேம்பட்ட பயோமெட்ரிக் அங்கீகாரம்",
+            feature4: "பல மொழி ஆதரவு",
+            feature4desc: "பல்வேறு பெற்றோர் சமூகங்களுக்கு பல மொழிகளில் இடைமுகம் கிடைக்கிறது",
+            feature5: "ஸ்மார்ட் அறிவிப்புகள்",
+            feature5desc: "முக்கியமான புதுப்பிப்புகளுக்கான எஸ்எம்எஸ், மின்னஞ்சல் மற்றும் புஷ் அறிவிப்புகள் மூலம் உடனடி அறிவிப்புகள்",
+            feature6: "வருகை கண்காணிப்பு",
+            feature6desc: "தானியங்கி பெற்றோர் அறிவிப்புகளுடன் நிகழ்நேர வருகை கண்காணிப்பு",
+            dashboardTitle: "டாஷ்போர்டு",
+            dashboardDescription: "கல்வி நடவடிக்கைகளை நிர்வகித்தல் மற்றும் கண்காணித்தல்",
+            parentLogin: "பெற்றோர் உள்நுழைவு",
+            staffLogin: "ஊழியர் உள்நுழைவு",
+            register: "பதிவு",
+            parentPortal: "பெற்றோர் போர்டல்",
+            staffPortal: "ஊழியர் போர்டல்",
+            // Dashboard content translations
+            overview: "கண்ணோட்டம்",
+            academic: "கல்வி",
+            attendance: "வருகை",
+            notifications: "அறிவிப்புகள்",
+            messages: "செய்திகள்",
+            videocall: "வீடியோ மாநாடு",
+            manageStudents: "மாணவர்களை நிர்வகி",
+            studentInformation: "மாணவர் தகவல்",
+            academicPerformance: "கல்வி செயல்திறன்",
+            attendanceRecord: "வருகை பதிவு",
+            name: "பெயர்",
+            grade: "வகுப்பு",
+            class: "வகுப்பு",
+            studentId: "மாணவர் ஐடி",
+            mathematics: "கணிதம்",
+            science: "அறிவியல்",
+            english: "ஆங்கிலம்",
+            history: "வரலாறு",
+            overallAttendance: "மொத்த வருகை",
+            daysPresent: "வந்த நாட்கள்",
+            daysAbsent: "வராத நாட்கள்",
+            lastUpdated: "கடைசியாக புதுப்பிக்கப்பட்டது",
+            pendingAssignments: "நிலுவையில் உள்ள பணிகள்",
+            upcomingEvents: "வரவிருக்கும் நிகழ்வுகள்",
+            noNewMessages: "புதிய செய்திகள் இல்லை.",
+            parentTeacherMeeting: "பெற்றோர்-ஆசிரியர் கூட்டம் அக்டோபர் 15, 2023",
+            scienceFair: "அறிவியல் கண்காட்சி அக்டோபர் 22, 2023",
+            midTermExams: "இடைக்கால தேர்வுகள் நவம்பர் 5-9, 2023",
+            viewDetails: "விவரங்களைக் காண்க",
+            edit: "திருத்து",
+            logout: "வெளியேறு",
+            parent: "பெற்றோர்",
+            staff: "ஊழியர்",
+            addStudent: "மாணவர் சேர்",
+            noStudents: "மாணவர்கள் எவரும் காணப்படவில்லை",
+            averageGrade: "சராசரி தரம்",
+            assignments: "பணிகள்",
+            events: "நிகழ்வுகள்",
+            subject: "பாடம்",
+            title: "தலைப்பு",
+            dueDate: "காலக்கெடு",
+            status: "நிலை",
+            submitted: "சமர்ப்பிக்கப்பட்டது",
+            pending: "நிலுவையில்",
+            late: "தாமதமான",
+            date: "தேதி",
+            actions: "செயல்கள்",
+            save: "சேமிக்க",
+            cancel: "ரத்து",
+            delete: "அழி",
+            confirmDelete: "இந்த மாணவரை நிச்சயமாக நீக்க விரும்புகிறீர்களா?",
+            studentAdded: "மாணவர் வெற்றிகரமாக சேர்க்கப்பட்டார்",
+            studentUpdated: "மாணவர் வெற்றிகரமாக புதுப்பிக்கப்பட்டார்",
+            studentDeleted: "மாணவர் வெற்றிகரமாக நீக்கப்பட்டார்",
+            operationFailed: "செயல்பாடு தோல்வியடைந்தது. தயவு செய்து மீண்டும் முயற்சிக்கவும்.",
+            noAssignments: "காலாவதியாகும் பணிகள் எதுவும் இல்லை",
+            noEvents: "வரவிருக்கும் நிகழ்வுகள் எதுவும் இல்லை",
+            startVideoConference: "வீடியோ மாநாட்டைத் தொடங்கவும்",
+            joinVideoConference: "வீடியோ மாநாட்டில் சேரவும்",
+            enterRoomId: "சேர அறை ஐடியை உள்ளிடவும்",
+            roomID: "அறை ஐடி",
+            generateMeetingLink: "கூட்டு இணைப்பை உருவாக்கவும்",
+            meetingLinkGenerated: "கூட்டு இணைப்பு உருவாக்கப்பட்டது",
+            copyLink: "இணைப்பை நகலெடுக்கவும்",
+            linkCopied: "இணைப்பு கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது",
+
+                'user-email': 'parent3@example.com',
+                'user-name': 'Qasafibu.gp',
+                'performance-title': 'அண்மைய செயல்திறன்',
+                'stat-avg': 'சராசரி',
+                'stat-pass': 'தேர்ச்சி விகிதம்',
+                'stat-class-rank': 'வகுப்பு தரம்',
+                'stat-school-rank': 'பள்ளி தரம்',
+                'child-info-title': 'குழந்தையின் விவரங்கள்',
+                'label-name': 'பெயர்:',
+                'label-grade': 'வகுப்பு:',
+                'label-section': 'பிரிவு:',
+                'label-id': 'குழந்தை ஐடி:',
+                'notifications-title': 'அறிவிப்புகள்',
+                'notif-app': 'செயலி:',
+                'notif-mail': 'அஞ்சல்:',
+                'notif-exam': 'தேர்வு அட்டவணை:',
+                'notif-holidays': 'விடுமுறை நாட்கள்:',
+                'notif-important': 'முக்கிய செய்தி:',
+                'announcements-title': 'சமீபத்திய அறிவிப்புகள்',
+                'announce-1': 'இடைப்பட்ட தேர்வு: ஆகஸ்ட் 15, 2023',
+                'announce-2': 'தேர்வு திட்டம் வெளியீடு: ஆகஸ்ட் 22, 2023',
+                'announce-3': 'விளையாட்டு நாள்: செப்டம்பர் 5-9, 2023',
+                'preferences-title': 'அறிவிப்பு விருப்பங்கள்',
+                'label-email': 'மின்னஞ்சல் அறிவிப்புகள்',
+                'label-sms': 'எஸ்எம்எஸ் அறிவிப்புகள்',
+                'label-push': 'புஷ் அறிவிப்புகள்',
+                'video-conf-title': 'வீடியோ மாநாடு',
+                'video-conf-desc': 'உங்கள் குழந்தையின் ஆசிரியருடன் ஒரு வீடியோ மாநாட்டில் சேருங்கள்.',
+                'video-link': 'மாநாட்டில் சேர்',
+                'video-instruction': 'அல்லது மாநாட்டு ஐடி பயன்படுத்தவும்: 123456',
+                'footer-text': '© 2023 பள்ளி பெற்றோர் போர்டல். அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை.'
+        },
+        hi: {
+            heroTitle: "स्मार्ट शिक्षा निगरानी प्रणाली",
+            heroDesc: "सुरक्षित, वास्तविक समय संचार और व्यापक शैक्षणिक ट्रैकिंग के माध्यम से माता-पिता, छात्रों और शिक्षकों को जोड़ना",
+            featuresTitle: "प्लेटफ़ॉर्म सुविधाएँ",
+            featuresDesc: "उन्नत सुरक्षा और संचार सुविधाओं के साथ आधुनिक शिक्षा प्रबंधन के लिए व्यापक उपकरण",
+            feature1: "रियल-टाइम शैक्षणिक ट्रैकिंग",
+            feature1desc: "तत्काल अपडेट और विस्तृत विश्लेषण के साथ ग्रेड, असाइनमेंट और शैक्षणिक प्रगति की निगरानी करें",
+            feature2: "वीडियो कॉन्फ्रेंसिंग",
+            feature2desc: "अंतर्निहित शेड्यूलिंग और रिकॉर्डिंग क्षमताओं के साथ सुरक्षित पैरेंट-टीचर मीटिंग",
+            feature3: "चेहरा पहचान सुरक्षा",
+            feature3desc: "उन्नत बायोमेट्रिक प्रमाणीकरण केवल अधिकृत छात्र डेटा तक पहुंच सुनिश्चित करता है",
+            feature4: "बहु-भाषा समर्थन",
+            feature4desc: "विविध अभिभावक समुदायों के लिए कई भाषाओं में इंटरफ़ेस उपलब्ध है",
+            feature5: "स्मार्ट सूचनाएं",
+            feature5desc: "महत्वपूर्ण अपडेट के लिए एसएमएस, ईमेल और पुश नोटिफिकेशन के माध्यम से तत्काल अलर्ट",
+            feature6: "उपस्थिति निगरानी",
+            feature6desc: "स्वचालित अभिभावक सूचनाओं के साथ वास्तविक समय उपस्थिति ट्रैकिंग",
+            dashboardTitle: "डैशबोर्ड",
+            dashboardDescription: "शैक्षिक गतिविधियों का प्रबंधन और निगरानी करें",
+            parentLogin: "अभिभावक लॉगिन",
+            staffLogin: "स्टाफ लॉगिन",
+            register: "रजिस्टर",
+            parentPortal: "अभिभावक पोर्टल",
+            staffPortal: "स्टाफ पोर्टल",
+            // Dashboard content translations
+            overview: "अवलोकन",
+            academic: "शैक्षणिक",
+            attendance: "उपस्थिति",
+            notifications: "सूचनाएं",
+            messages: "संदेश",
+            videocall: "वीडियो कॉन्फ्रेंस",
+            manageStudents: "छात्रों का प्रबंधन",
+            studentInformation: "छात्र जानकारी",
+            academicPerformance: "शैक्षणिक प्रदर्शन",
+            attendanceRecord: "उपस्थिति रिकॉर्ड",
+            name: "नाम",
+            grade: "कक्षा",
+            class: "कक्षा",
+            studentId: "छात्र आईडी",
+            mathematics: "गणित",
+            science: "विज्ञान",
+            english: "अंग्रेजी",
+            history: "इतिहास",
+            overallAttendance: "कुल उपस्थिति",
+            daysPresent: "उपस्थित दिन",
+            daysAbsent: "अनुपस्थित दिन",
+            lastUpdated: "अंतिम अपडेट",
+            pendingAssignments: "लंबित असाइनमेंट",
+            upcomingEvents: "आगामी घटनाएं",
+            noNewMessages: "कोई नए संदेश नहीं।",
+            parentTeacherMeeting: "अभिभावक-शिक्षक बैठक 15 अक्टूबर, 2023",
+            scienceFair: "विज्ञान मेला 22 अक्टूबर, 2023",
+            midTermExams: "मध्यावधि परीक्षा 5-9 नवंबर, 2023",
+            viewDetails: "विवरण देखें",
+            edit: "संपादित करें",
+            logout: "लॉगआउट",
+            parent: "अभिभावक",
+            staff: "स्टाफ",
+            addStudent: "छात्र जोड़ें",
+            noStudents: "कोई छात्र नहीं मिला",
+            averageGrade: "औसत ग्रेड",
+            assignments: "असाइनमेंट",
+            events: "घटनाएँ",
+            subject: "विषय",
+            title: "शीर्षक",
+            dueDate: "नियत तारीख",
+            status: "स्थिति",
+            submitted: "जमा किया गया",
+            pending: "लंबित",
+            late: "विलंबित",
+            date: "तारीख",
+            actions: "कार्रवाई",
+            save: "सहेजें",
+            cancel: "रद्द करें",
+            delete: "हटाएं",
+            confirmDelete: "क्या आप वाकई इस छात्र को हटाना चाहते हैं?",
+            studentAdded: "छात्र सफलतापूर्वक जोड़ा गया",
+            studentUpdated: "छात्र सफलतापूर्वक अपडेट किया गया",
+            studentDeleted: "छात्र सफलतापूर्वक हटाया गया",
+            operationFailed: "ऑपरेशन विफल। कृपया पुनः प्रयास करें।",
+            noAssignments: "कोई असाइनमेंट देय नहीं",
+            noEvents: "कोई आगामी घटनाएँ नहीं",
+            startVideoConference: "वीडियो कॉन्फ्रेंस शुरू करें",
+            joinVideoConference: "वीडियो कॉन्फ्रेंस में शामिल हों",
+            enterRoomId: "शामिल होने के लिए कक्ष आईडी दर्ज करें",
+            roomID: "कक्ष आईडी",
+            generateMeetingLink: "मीटिंग लिंक जेनरेट करें",
+            meetingLinkGenerated: "मीटिंग लिंक जेनरेट किया गया",
+            copyLink: "लिंक कॉपी करें",
+            linkCopied: "लिंक क्लिपबोर्ड पर कॉपी किया गया"
+        }
+        
+    };
+    // Event Listeners
+    document.addEventListener('DOMContentLoaded', function() {
+        // Auth buttons
+        parentLoginBtn.addEventListener('click', () => showModal('parent-login'));
+        staffLoginBtn.addEventListener('click', () => showModal('staff-login'));
+        registerBtn.addEventListener('click', () => showModal('register'));
+        getStartedParentBtn.addEventListener('click', () => showModal('parent-login'));
+        getStartedStaffBtn.addEventListener('click', () => showModal('staff-login'));
+        // Modal close
+        closeModal.forEach(closeBtn => {
+            closeBtn.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                hideModal(modal);
+            });
+        });
+        window.addEventListener('click', (e) => {
+            if (e.target.classList.contains('modal')) {
+                hideModal(e.target);
+            }
+        });
+        // Login type selection
+        parentTypeBtn.addEventListener('click', () => selectLoginType('parent'));
+        staffTypeBtn.addEventListener('click', () => selectLoginType('staff'));
+        // Form submissions
+        formParentLogin.addEventListener('submit', handleParentLogin);
+        formStaffLogin.addEventListener('submit', handleStaffLogin);
+        formRegister.addEventListener('submit', handleRegister);
+        studentForm.addEventListener('submit', handleStudentSave);
+        // Logout
+        logoutBtn.addEventListener('click', handleLogout);
+        // Navigation tabs
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(nav => nav.classList.remove('active'));
+                item.classList.add('active');
+                const tab = item.getAttribute('data-tab');
+                loadTabContent(tab);
+            });
+        });
+        // Language switcher - save selection to localStorage
+        languageSwitcher.addEventListener('change', () => {
+            const selectedLang = languageSwitcher.value;
+            localStorage.setItem('edutrack_language', selectedLang);
+            setLanguage(selectedLang);
+        });
+        // Check if user is already logged in
+        checkExistingSession();
+        // Set initial language from localStorage or default to 'en'
+        const savedLang = localStorage.getItem('edutrack_language') || 'en';
+        languageSwitcher.value = savedLang;
+        setLanguage(savedLang);
+
+        // Video Conference Event Listeners
+        cameraToggle.addEventListener('change', async function() {
+            if (this.checked) {
+                if (!cameraPermissionGranted) {
+                    await requestCameraPermission();
+                } else {
+                    await startCameraPreview();
+                }
+            } else {
+                stopCameraPreview();
+            }
+        });
+        joinButton.addEventListener('click', joinMeeting);
+        // Initialize camera preview check
+        checkCameraPermission();
+    });
+    // Set language function
+    function setLanguage(lang) {
+        document.getElementById("heroTitle").textContent = translations[lang].heroTitle;
+        document.getElementById("heroDesc").textContent = translations[lang].heroDesc;
+        document.getElementById("featuresTitle").textContent = translations[lang].featuresTitle;
+        document.getElementById("featuresDesc").textContent = translations[lang].featuresDesc;
+        document.getElementById("feature1").textContent = translations[lang].feature1;
+        document.getElementById("feature1desc").textContent = translations[lang].feature1desc;
+        document.getElementById("feature2").textContent = translations[lang].feature2;
+        document.getElementById("feature2desc").textContent = translations[lang].feature2desc;
+        document.getElementById("feature3").textContent = translations[lang].feature3;
+        document.getElementById("feature3desc").textContent = translations[lang].feature3desc;
+        document.getElementById("feature4").textContent = translations[lang].feature4;
+        document.getElementById("feature4desc").textContent = translations[lang].feature4desc;
+        document.getElementById("feature5").textContent = translations[lang].feature5;
+        document.getElementById("feature5desc").textContent = translations[lang].feature5desc;
+        document.getElementById("feature6").textContent = translations[lang].feature6;
+        document.getElementById("feature6desc").textContent = translations[lang].feature6desc;
+        document.getElementById("dashboardTitle").textContent = translations[lang].dashboardTitle;
+        document.getElementById("dashboardDescription").textContent = translations[lang].dashboardDescription;
+        document.getElementById("parentLoginBtn").textContent = translations[lang].parentLogin;
+        document.getElementById("staffLoginBtn").textContent = translations[lang].staffLogin;
+        document.getElementById("registerBtn").textContent = translations[lang].register;
+        document.getElementById("getStartedParentBtn").textContent = translations[lang].parentPortal;
+        document.getElementById("getStartedStaffBtn").textContent = translations[lang].staffPortal;
+        // Update dashboard navigation tabs
+        const navItems = document.querySelectorAll('.nav-item');
+        const t = translations[lang];
+        if (navItems.length >= 7) {
+            navItems[0].textContent = t.overview;
+            navItems[1].textContent = t.academic;
+            navItems[2].textContent = t.attendance;
+            navItems[3].textContent = t.notifications;
+            navItems[4].textContent = t.messages;
+            navItems[5].textContent = t.videocall;
+            if (navItems[6]) navItems[6].textContent = t.manageStudents;
+        }
+        // Update logout button
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.textContent = t.logout;
+        }
+        // Update user role text
+        const userRole = document.getElementById('userRole');
+        if (userRole) {
+            userRole.textContent = currentUserType === 'parent' ? t.parent : t.staff;
+        }
+        // Update modal titles if they're open
+        const studentModalTitle = document.getElementById('studentModalTitle');
+        if (studentModalTitle) {
+            studentModalTitle.textContent = editingStudentId ? t.edit : t.addStudent;
+        }
+        // Reload current tab content with new language
+        const activeTab = document.querySelector('.nav-item.active');
+        if (activeTab) {
+            const tab = activeTab.getAttribute('data-tab');
+            loadTabContent(tab);
+        }
+    }
+    // Modal functions
+    function showModal(type) {
+        hideAllForms();
+        switch(type) {
+            case 'parent-login':
+                currentUserType = 'parent';
+                loginTypeSelection.style.display = 'none';
+                parentLoginForm.style.display = 'block';
+                break;
+            case 'staff-login':
+                currentUserType = 'staff';
+                loginTypeSelection.style.display = 'none';
+                staffLoginForm.style.display = 'block';
+                break;
+            case 'register':
+                loginTypeSelection.style.display = 'none';
+                registerForm.style.display = 'block';
+                break;
+            case 'select-type':
+                loginTypeSelection.style.display = 'block';
+                break;
+            case 'student-form':
+                studentModal.classList.add('show');
+                break;
+        }
+        if (type !== 'student-form') {
+            authModal.classList.add('show');
+        }
+    }
+    function hideModal(modal) {
+        modal.classList.remove('show');
+        if (modal === authModal) {
+            hideAllForms();
+            resetForms();
+        } else if (modal === studentModal) {
+            studentForm.reset();
+            editingStudentId = null;
+        }
+    }
+    function hideAllForms() {
+        loginTypeSelection.style.display = 'none';
+        parentLoginForm.style.display = 'none';
+        staffLoginForm.style.display = 'none';
+        registerForm.style.display = 'none';
+    }
+    function resetForms() {
+        formParentLogin.reset();
+        formStaffLogin.reset();
+        formRegister.reset();
+    }
+    function selectLoginType(type) {
+        currentUserType = type;
+        parentTypeBtn.classList.toggle('active', type === 'parent');
+        staffTypeBtn.classList.toggle('active', type === 'staff');
+        setTimeout(() => {
+            loginTypeSelection.style.display = 'none';
+            if (type === 'parent') {
+                parentLoginForm.style.display = 'block';
+            } else {
+                staffLoginForm.style.display = 'block';
+            }
+        }, 300);
+    }
+    // Auth functions
+    async function handleParentLogin(e) {
+        e.preventDefault();
+        const email = formParentLogin.email.value.trim();
+        const password = formParentLogin.password.value.trim();
+        // Find parent in mock data
+        const parent = mockParents.find(p => p.email === email && p.password === password);
+        if (parent) {
+            authToken = 'parent-token-' + parent.id;
+            currentUser = parent;
+            currentUserType = 'parent';
+            currentStudentId = parent.studentId;
+            saveSession();
+            hideModal(authModal);
+            showDashboard();
+            loadTabContent('overview');
+            showToast('Login successful!', 'success');
+        } else {
+            showToast('Invalid email or password', 'error');
+        }
+    }
+    async function handleStaffLogin(e) {
+        e.preventDefault();
+        const email = formStaffLogin.email.value.trim();
+        const password = formStaffLogin.password.value.trim();
+        const staffId = formStaffLogin.staffId.value.trim();
+        // Find staff in mock data
+        const staff = mockStaffMembers.find(s => 
+            s.email === email && s.password === password && s.staffId === staffId
+        );
+        if (staff) {
+            authToken = 'staff-token-' + staff.id;
+            currentUser = staff;
+            currentUserType = 'staff';
+            saveSession();
+            hideModal(authModal);
+            showDashboard();
+            loadTabContent('overview');
+            showToast('Login successful!', 'success');
+        } else {
+            showToast('Invalid credentials', 'error');
+        }
+    }
+    async function handleRegister(e) {
+        e.preventDefault();
+        const name = formRegister.name.value.trim();
+        const email = formRegister.email.value.trim();
+        const password = formRegister.password.value.trim();
+        const studentId = formRegister.studentId.value.trim();
+        const phone = formRegister.phone.value.trim();
+        // Check if student exists
+        const student = mockStudents.find(s => s.id === parseInt(studentId));
+        if (!student) {
+            showToast('Student ID not found', 'error');
+            return;
+        }
+        // Check if email already registered
+        if (mockParents.some(p => p.email === email)) {
+            showToast('Email already registered', 'error');
+            return;
+        }
+        // Create new parent (in a real app, this would be sent to the server)
+        const newParent = {
+            id: mockParents.length + 1,
+            email: email,
+            password: password,
+            name: name,
+            studentId: parseInt(studentId),
+            phone: phone
+        };
+        // In a real app, we would add to database
+        // mockParents.push(newParent);
+        authToken = 'parent-token-' + newParent.id;
+        currentUser = newParent;
+        currentUserType = 'parent';
+        currentStudentId = newParent.studentId;
+        saveSession();
+        hideModal(authModal);
+        showDashboard();
+        loadTabContent('overview');
+        showToast('Registration successful!', 'success');
+    }
+    function handleLogout() {
+        authToken = null;
+        currentUser = null;
+        currentUserType = 'parent';
+        currentStudentId = null;
+        clearSession();
+        dashboardSection.style.display = 'none';
+        document.querySelector('section.hero').style.display = 'block';
+        document.querySelector('section.features').style.display = 'block';
+        showToast('Logged out successfully', 'success');
+    }
+    function saveSession() {
+        if (typeof(Storage) !== "undefined") {
+            const userData = JSON.stringify(currentUser);
+            const sessionData = { 
+                user: userData, 
+                token: authToken, 
+                userType: currentUserType,
+                studentId: currentStudentId
+            };
+            sessionStorage.setItem('edutrack_session', JSON.stringify(sessionData));
+        }
+    }
+    function clearSession() {
+        if (typeof(Storage) !== "undefined") {
+            sessionStorage.removeItem('edutrack_session');
+        }
+    }
+    function checkExistingSession() {
+        if (typeof(Storage) !== "undefined") {
+            const sessionData = sessionStorage.getItem('edutrack_session');
+            if (sessionData) {
+                const parsed = JSON.parse(sessionData);
+                authToken = parsed.token;
+                currentUser = JSON.parse(parsed.user);
+                currentUserType = parsed.userType || 'parent';
+                currentStudentId = parsed.studentId || null;
+                showDashboard();
+                loadTabContent('overview');
+            }
+        }
+    }
+    function showDashboard() {
+        const userType = currentUser.type || currentUserType;
+        dashboardSection.style.display = 'block';
+        document.querySelector('section.hero').style.display = 'none';
+        document.querySelector('section.features').style.display = 'none';
+        // Update UI based on user type
+        userEmailSpan.textContent = currentUser.email;
+        userRole.textContent = userType === 'parent' ? 'Parent' : 'Staff';
+        if (userType === 'staff') {
+            dashboardTitle.textContent = 'Staff Dashboard';
+            dashboardDescription.textContent = 'Manage student records and academic data';
+            dashboardHeaderTitle.textContent = 'Staff Dashboard';
+            manageTab.style.display = 'block';
+            userRole.style.background = 'var(--gradient-accent)';
+        } else {
+            dashboardTitle.textContent = 'Parent Dashboard';
+            dashboardDescription.textContent = "Monitor your child's academic progress";
+            dashboardHeaderTitle.textContent = 'Parent Dashboard';
+            manageTab.style.display = 'none';
+            userRole.style.background = 'rgba(255, 255, 255, 0.2)';
+        }
+        // Re-apply language after login/dashboard show
+        const currentLang = localStorage.getItem('edutrack_language') || 'en';
+        setLanguage(currentLang);
+        languageSwitcher.value = currentLang;
+    }
+    // Load tab content function
+    function loadTabContent(tab) {
+        const content = document.getElementById('dashboardContent');
+        const currentLang = localStorage.getItem('edutrack_language') || 'en';
+        const t = translations[currentLang];
+        switch(tab) {
+            case 'overview':
+                if (currentUserType === 'parent') {
+                    loadParentOverview(content, t);
+                } else {
+                    loadStaffOverview(content, t);
+                }
+                break;
+            case 'academic':
+                if (currentUserType === 'parent') {
+                    loadParentAcademic(content, t);
+                } else {
+                    loadStaffAcademic(content, t);
+                }
+                break;
+            case 'attendance':
+                if (currentUserType === 'parent') {
+                    loadParentAttendance(content, t);
+                } else {
+                    loadStaffAttendance(content, t);
+                }
+                break;
+            case 'notifications':
+                loadNotifications(content, t);
+                break;
+            case 'messages':
+                loadMessages(content, t);
+                break;
+            case 'videocall':
+                loadVideoConference(content, t);
+                break;
+            case 'manage':
+                if (currentUserType === 'staff') {
+                    loadStudentManagement(content, t);
+                }
+                break;
+            default:
+                content.innerHTML = '<p>Content not found.</p>';
+        }
+    }
+    function loadParentOverview(content, t) {
+        const student = mockStudents.find(s => s.id === currentStudentId);
+        if (!student) {
+            content.innerHTML = `<div class="dashboard-card"><p>${t.noStudents}</p></div>`;
+            return;
+        }
+        const averageGrade = calculateAverageGrade(student.grades);
+        content.innerHTML = `
+            <div class="dashboard-card">
+                <h3><i class="fas fa-chart-pie"></i> ${t.overview}</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">${student.attendance}%</div>
+                        <div class="stat-label">${t.attendance}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${averageGrade}%</div>
+                        <div class="stat-label">${t.averageGrade}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${student.assignments.filter(a => a.status === 'pending' || a.status === 'late').length}</div>
+                        <div class="stat-label">${t.pendingAssignments}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${student.events.length}</div>
+                        <div class="stat-label">${t.upcomingEvents}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <h3><i class="fas fa-user-graduate"></i> ${t.studentInformation}</h3>
+                <p><strong>${t.name}:</strong> ${student.name}</p>
+                <p><strong>${t.grade}:</strong> ${student.grade}</p>
+                <p><strong>${t.class}:</strong> ${student.class}</p>
+                <p><strong>${t.studentId}:</strong> ${student.id}</p>
+            </div>
+        `;
+    }
+    function loadStaffOverview(content, t) {
+        const totalStudents = mockStudents.length;
+        const averageAttendance = Math.round(mockStudents.reduce((sum, student) => sum + student.attendance, 0) / totalStudents);
+        content.innerHTML = `
+            <div class="dashboard-card">
+                <h3><i class="fas fa-chart-pie"></i> ${t.overview}</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">${totalStudents}</div>
+                        <div class="stat-label">Total Students</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${averageAttendance}%</div>
+                        <div class="stat-label">Average Attendance</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${mockStudents.reduce((count, student) => count + student.assignments.filter(a => a.status === 'pending').length, 0)}</div>
+                        <div class="stat-label">Pending Assignments</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">5</div>
+                        <div class="stat-label">Upcoming Events</div>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <h3><i class="fas fa-tasks"></i> Quick Actions</h3>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <button class="btn btn-primary" onclick="loadTabContent('manage')">
+                        <i class="fas fa-users"></i> Manage Students
+                    </button>
+                    <button class="btn btn-success" onclick="showModal('student-form')">
+                        <i class="fas fa-user-plus"></i> Add New Student
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+    function loadParentAcademic(content, t) {
+        const student = mockStudents.find(s => s.id === currentStudentId);
+        if (!student) {
+            content.innerHTML = `<div class="dashboard-card"><p>${t.noStudents}</p></div>`;
+            return;
+        }
+        content.innerHTML = `
+            <div class="dashboard-card">
+                <h3><i class="fas fa-book"></i> ${t.academicPerformance}</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">${student.grades.math}%</div>
+                        <div class="stat-label">${t.mathematics}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${student.grades.science}%</div>
+                        <div class="stat-label">${t.science}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${student.grades.english}%</div>
+                        <div class="stat-label">${t.english}</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">${student.grades.history}%</div>
+                        <div class="stat-label">${t.history}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-card">
+                <h3><i class="fas fa-tasks"></i> ${t.assignments}</h3>
+                ${student.assignments.length > 0 ? `
+                    <ul class="assignment-list">
+                        ${student.assignments.map(assignment => `
+                            <li class="assignment-item">
+                                <div>
+                                    <strong>${assignment.subject}:</strong> ${assignment.title}<br>
+                                    <small>${t.dueDate}: ${assignment.dueDate}</small>
+                                </div>
+                                <span class="assignment-status status-${assignment.status}">
+                                    ${t[assignment.status]}
+                                </span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                ` : `<p>${t.noAssignments}</p>`}
+            </div>
+        `;
+    }
+    function loadStaffAcademic(content, t) {
+        content.innerHTML = `
+            <div class="dashboard-card">
+                <h3><i class="fas fa-book"></i> ${t.academicPerformance}</h3>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="loadTabContent('manage')">
+                        <i class="fas fa-edit"></i> Edit Grades
+                    </button>
+                </div>
+                <div class="student-grid">
+                    ${mockStudents.map(student => {
+                        const averageGrade = calculateAverageGrade(student.grades);
+                        return `
+                            <div class="student-card">
+                                <div class="student-header">
+                                    <div class="student-info">
+                                        <h4>${student.name}</h4>
+                                        <p>${student.grade} - ${student.class}</p>
+                                    </div>
+                                    <div class="student-actions">
+                                        <button class="btn btn-primary btn-small" onclick="editStudent(${student.id})">
+                                            ${t.edit}
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr);">
+                                    <div class="stat-item">
+                                        <div class="stat-value">${averageGrade}%</div>
+                                        <div class="stat-label">${t.averageGrade}</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value">${student.attendance}%</div>
+                                        <div class="stat-label">${t.attendance}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+        `;
+    }
+    function loadParentAttendance(content, t) {
+        const student = mockStudents.find(s => s.id === currentStudentId);
+        if (!student) {
+            content.innerHTML = `<div class="dashboard-card"><p>${t.noStudents}</p></div>`;
+            return;
+        }
+        const presentDays = Math.round((student.attendance / 100) * 200);
+        const absentDays = 200 - presentDays;
+        content.innerHTML = `
+            <div class="dashboard-card">
+                <h3><i class="fas fa-calendar-check"></i> ${t.attendanceRecord}</h3>
+                <p><strong>${t.overallAttendance}:</strong> ${student.attendance}%</p>
+                <p><strong>${t.daysPresent}:</strong> ${presentDays}/200</p>
+                <p><strong>${t.daysAbsent}:</strong> ${absentDays}</p>
+                <p><strong>${t.lastUpdated}:</strong> Today</p>
+            </div>
+            <div class="dashboard-card">
+                <h3><i class="fas fa-calendar-alt"></i> Attendance Calendar</h3>
+                <div class="attendance-calendar">
+                    ${generateCalendarDays().map(day => `
+                        <div class="calendar-day ${day.status}">${day.date}</div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+    function loadStaffAttendance(content, t) {
+        content.innerHTML = `
+            <div class="dashboard-card">
+                <h3><i class="fas fa-calendar-check"></i> ${t.attendanceRecord}</h3>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="markAttendance()">
+                        <i class="fas fa-check-circle"></i> Mark Attendance
+                    </button>
+                </div>
+                <div class="student-grid">
+                    ${mockStudents.map(student => {
+                        const presentDays = Math.round((student.attendance / 100) * 200);
+                        const absentDays = 200 - presentDays;
+                        return `
+                            <div class="student-card">
+                                <div class="student-header">
+                                    <div class="student-info">
+                                        <h4>${student.name}</h4>
+                                        <p>${student.grade} - ${student.class}</p>
+                                    </div>
+                                </div>
+                                <p><strong>${t.overallAttendance}:</strong> ${student.attendance}%</p>
+                                <p><strong>${t.daysPresent}:</strong> ${presentDays}/200</p>
+                                <p><strong>${t.daysAbsent}:</strong> ${absentDays}</p>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            </div>
+        `;
+    }
+    function loadNotifications(content, t) {
+        content.innerHTML = `
+            <div class="dashboard-card">
+                <h3><i class="fas fa-bell"></i> ${t.notifications}</h3>
+                <ul style="list-style: none; padding: 0;">
+                    <li style="padding: 10px; border-bottom: 1px solid #eee;">📅 ${t.parentTeacherMeeting}</li>
+                    <li style="padding: 10px; border-bottom: 1px solid #eee;">🔬 ${t.scienceFair}</li>
+                    <li style="padding: 10px; border-bottom: 1px solid #eee;">📝 ${t.midTermExams}</li>
+                </ul>
+            </div>
+            <div class="dashboard-card">
+                <h3><i class="fas fa-cog"></i> Notification Preferences</h3>
+                <div class="preference-item">
+                    <span>Email Notifications</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="preference-item">
+                    <span>SMS Notifications</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                <div class="preference-item">
+                    <span>Push Notifications</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+            </div>
+        `;
+    }
+    function loadMessages(content, t) {
+        content.innerHTML = `
+            <div class="dashboard-card">
+                <h3><i class="fas fa-envelope"></i> ${t.messages}</h3>
+                <div class="message-list">
+                    <div class="message-item unread">
+                        <div class="message-avatar">MB</div>
+                        <div class="message-content">
+                            <div class="message-sender">Dr. Michael Brown</div>
+                            <div class="message-preview">Regarding Emily's progress in mathematics...</div>
+                            <div class="message-time">2 hours ago</div>
+                        </div>
+                    </div>
+                    <div class="message-item">
+                        <div class="message-avatar">JW</div>
+                        <div class="message-content">
+                            <div class="message-sender">Ms. Jennifer Wilson</div>
+                            <div class="message-preview">School event next week...</div>
+                            <div class="message-time">1 day ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+    function loadStudentManagement(content, t) {
+        content.innerHTML = `
+            <div class="dashboard-card">
+                <h3><i class="fas fa-users"></i> ${t.manageStudents}</h3>
+                <div class="action-buttons">
+                    <button class="btn btn-success" onclick="addNewStudent()">
+                        <i class="fas fa-user-plus"></i> ${t.addStudent}
+                    </button>
+                </div>
+                <div class="student-grid">
+                    ${mockStudents.map(student => `
+                        <div class="student-card">
+                            <div class="student-header">
+                                <div class="student-info">
+                                    <h4>${student.name}</h4>
+                                    <p>${student.grade} - ${student.class}</p>
+                                </div>
+                                <div class="student-actions">
+                                    <button class="btn btn-primary btn-small" onclick="editStudent(${student.id})">
+                                        <i class="fas fa-edit"></i> ${t.edit}
+                                    </button>
+                                    <button class="btn btn-danger btn-small" onclick="deleteStudent(${student.id})">
+                                        <i class="fas fa-trash"></i> ${t.delete}
+                                    </button>
+                                </div>
+                            </div>
+                            <p><strong>${t.studentId}:</strong> ${student.id}</p>
+                            <p><strong>${t.attendance}:</strong> ${student.attendance}%</p>
+                            <p><strong>${t.averageGrade}:</strong> ${calculateAverageGrade(student.grades)}%</p>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `;
+    }
+
+    // Enhanced video conference implementation with better error handling
+function loadVideoConference(content, t) {
+    if (currentUserType === 'staff') {
+        content.innerHTML = `
+            <div class="dashboard-card" style="grid-column: 1 / -1; text-align: center;">
+                <h3><i class="fas fa-video"></i> ${t.videocall}</h3>
+                <p>Generate a meeting link to invite parents to a video conference.</p>
+                <div style="margin: 30px 0;">
+                    <button class="btn btn-primary" id="generateMeetingLinkBtn" style="padding: 15px 30px; font-size: 18px;">
+                        <i class="fas fa-link" style="margin-right: 10px;"></i> ${t.generateMeetingLink}
+                    </button>
+                </div>
+                <div id="meetingLinkContainer" style="display: none; margin: 20px 0; padding: 20px; background: #f5f5f5; border-radius: 10px;">
+                    <h4>${t.meetingLinkGenerated}</h4>
+                    <p id="meetingLinkDisplay" style="word-break: break-all; margin: 10px 0; font-family: monospace; color: var(--primary);">https://edutrack/video/123456</p>
+                    <div style="display: flex; gap: 10px; justify-content: center; margin-top: 15px;">
+                        <button class="btn btn-primary" id="copyLinkBtn">
+                            <i class="fas fa-copy"></i> ${t.copyLink}
+                        </button>
+                        <button class="btn btn-success" id="sendViaMessageBtn">
+                            <i class="fas fa-envelope"></i> Send via Message
+                        </button>
+                    </div>
+                </div>
+                <div class="video-conference-container" id="staffVideoConferenceContainer" style="margin-top: 40px; min-height: 500px; display: none;">
+                    <div id="staff-zego-container" style="width:100%; height:500px; background: #2c3e50; border-radius: 10px;"></div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('generateMeetingLinkBtn').addEventListener('click', function() {
+            const roomID = generateRoomID();
+            currentMeetingRoomID = roomID;
+            sessionStorage.setItem('currentMeetingRoomID', roomID);
+            
+            const meetingLink = `${window.location.origin}${window.location.pathname}?roomID=${roomID}`;
+            const linkContainer = document.getElementById('meetingLinkContainer');
+            const linkDisplay = document.getElementById('meetingLinkDisplay');
+            
+            linkDisplay.textContent = meetingLink;
+            linkContainer.style.display = 'block';
+
+            const joinMeetingBtn = document.createElement('button');
+            joinMeetingBtn.className = 'btn btn-success';
+            joinMeetingBtn.innerHTML = '<i class="fas fa-door-open"></i> Join Your Meeting';
+            joinMeetingBtn.style.marginTop = '15px';
+            linkContainer.appendChild(joinMeetingBtn);
+
+            joinMeetingBtn.addEventListener('click', function() {
+                joinVideoMeeting(roomID, 'staff-zego-container', 'staffVideoConferenceContainer', linkContainer);
+            });
+
+            // Copy link functionality
+            document.getElementById('copyLinkBtn').addEventListener('click', function() {
+                navigator.clipboard.writeText(meetingLink).then(() => {
+                    showToast(t.linkCopied, 'success');
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    showToast('Failed to copy link', 'error');
+                });
+            });
+        });
+    } else {
+        // Parent view
+        content.innerHTML = `
+            <div class="dashboard-card" style="grid-column: 1 / -1; text-align: center;">
+                <h3><i class="fas fa-video"></i> ${t.videocall}</h3>
+                <p>Join a video conference with your child's teacher.</p>
+                <div style="margin: 30px 0; max-width: 400px; margin: 30px auto;">
+                    <div class="form-group">
+                        <label for="roomIDInput">${t.enterRoomId}</label>
+                        <input type="text" id="roomIDInput" placeholder="e.g., https://edutrack/video/123456 or just 123456" style="width: 100%; padding: 10px; font-size: 16px;" />
+                    </div>
+                    <button class="btn btn-primary" id="joinVideoConferenceBtn" style="padding: 15px 30px; font-size: 18px; margin-top: 20px;">
+                        <i class="fas fa-video" style="margin-right: 10px;"></i> ${t.joinVideoConference}
+                    </button>
+                </div>
+                <div class="video-conference-container" id="parentVideoConferenceContainer" style="margin-top: 40px; min-height: 500px; display: none;">
+                    <div id="parent-zego-container" style="width:100%; height:500px; background: #2c3e50; border-radius: 10px;"></div>
+                </div>
+            </div>
+        `;
+
+        document.getElementById('joinVideoConferenceBtn').addEventListener('click', function() {
+            let roomIDInput = document.getElementById('roomIDInput').value.trim();
+            if (!roomIDInput) {
+                showToast('Please enter a Room ID or Link', 'error');
+                return;
+            }
+
+            // Extract roomID from URL if needed
+            let roomID;
+            try {
+                if (roomIDInput.includes('https://') || roomIDInput.includes('roomID=')) {
+                    const url = new URL(roomIDInput);
+                    roomID = url.searchParams.get('roomID') || url.pathname.split('/').pop();
+                } else {
+                    roomID = roomIDInput;
+                }
+            } catch (e) {
+                roomID = roomIDInput;
+            }
+
+            if (!roomID) {
+                showToast('Invalid room ID or link format', 'error');
+                return;
+            }
+
+            joinVideoMeeting(roomID, 'parent-zego-container', 'parentVideoConferenceContainer');
+        });
+    }
+}
+
+// Enhanced join meeting function with better error handling
+async function joinVideoMeeting(roomID, containerID, videoContainerID, linkContainer = null) {
+    try {
+        // Validate inputs
+        if (!roomID || !containerID) {
+            throw new Error('Missing required parameters for video meeting');
+        }
+
+        // Generate user credentials
+        const userID = generateUserID();
+        const userName = currentUser?.name || (currentUserType === 'parent' ? 'Parent User' : 'Staff User');
+
+        console.log('Joining meeting with:', { roomID, userID, userName, appID });
+
+        // Validate ZEGO configuration
+        if (!window.ZegoUIKitPrebuilt) {
+            throw new Error('ZEGO SDK not loaded. Please check your internet connection and try again.');
+        }
+
+        if (!appID || !serverSecret) {
+            throw new Error('ZEGO configuration is missing. Please contact support.');
+        }
+
+        // Show loading state
+        const loadingDiv = document.createElement('div');
+        loadingDiv.innerHTML = `
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 200px;">
+                <div class="loading-spinner"></div>
+                <p style="margin-top: 10px;">Connecting to meeting...</p>
+            </div>
+        `;
+        
+        const container = document.getElementById(containerID);
+        if (!container) {
+            throw new Error('Video container not found');
+        }
+
+        container.innerHTML = '';
+        container.appendChild(loadingDiv);
+
+        // Hide link container and show video container
+        if (linkContainer) linkContainer.style.display = 'none';
+        if (videoContainerID) {
+            const videoContainer = document.getElementById(videoContainerID);
+            if (videoContainer) videoContainer.style.display = 'block';
+        }
+
+        // Add delay to ensure DOM is ready
+        await new Promise(resolve => setTimeout(resolve, 100));
+
+        // Generate token with error handling
+        let kitToken;
+        try {
+            kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
+                appID,
+                serverSecret,
+                roomID,
+                userID,
+                userName
+            );
+        } catch (tokenError) {
+            console.error('Token generation failed:', tokenError);
+            throw new Error('Failed to generate meeting token. Please try again or contact support.');
+        }
+
+        if (!kitToken) {
+            throw new Error('Invalid meeting token generated');
+        }
+
+        // Create ZEGO instance
+        const zp = ZegoUIKitPrebuilt.create(kitToken);
+        
+        if (!zp) {
+            throw new Error('Failed to initialize video meeting service');
+        }
+
+        // Configure join options with error handling
+        const joinConfig = {
+            container: container,
+            scenario: {
+                mode: ZegoUIKitPrebuilt.VideoConference,
+            },
+            turnOnMicrophoneWhenJoining: true,
+            turnOnCameraWhenJoining: true,
+            showMyCameraToggleButton: true,
+            showMyMicrophoneToggleButton: true,
+            showAudioVideoSettingsButton: true,
+            showScreenSharingButton: true,
+            showTextChat: true,
+            showUserList: true,
+            showLayoutButton: true,
+            layout: "Auto",
+            maxUsers: 16,
+            // Add error callbacks
+            onJoinRoom: () => {
+                console.log('Successfully joined room:', roomID);
+                showToast('Connected to meeting successfully', 'success');
+            },
+            onLeaveRoom: () => {
+                console.log('Left room:', roomID);
+                // Clean up
+                if (videoContainerID) {
+                    const videoContainer = document.getElementById(videoContainerID);
+                    if (videoContainer) videoContainer.style.display = 'none';
+                }
+            },
+            onUserJoin: (users) => {
+                console.log('User joined:', users);
+            },
+            onUserLeave: (users) => {
+                console.log('User left:', users);
+            }
+        };
+
+        // Add shared links for staff
+        if (currentUserType === 'staff') {
+            joinConfig.sharedLinks = [{
+                name: 'Meeting Link',
+                url: `${window.location.protocol}//${window.location.host}${window.location.pathname}?roomID=${roomID}`,
+            }];
+        }
+
+        // Join the room
+        await zp.joinRoom(joinConfig);
+
+    } catch (error) {
+        console.error('Video meeting join error:', error);
+        
+        // Show user-friendly error message
+        let errorMessage = 'Failed to join video meeting. ';
+        
+        if (error.message.includes('1002012')) {
+            errorMessage += 'Please check your internet connection and try again.';
+        } else if (error.message.includes('token') || error.message.includes('auth')) {
+            errorMessage += 'Authentication failed. Please try refreshing the page.';
+        } else if (error.message.includes('SDK')) {
+            errorMessage += 'Video service unavailable. Please try again later.';
+        } else {
+            errorMessage += error.message || 'Please try again or contact support.';
+        }
+
+        showToast(errorMessage, 'error');
+
+        // Clean up on error
+        const container = document.getElementById(containerID);
+        if (container) {
+            container.innerHTML = `
+                <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 200px; text-align: center;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #f94144; margin-bottom: 20px;"></i>
+                    <p style="color: #f94144; margin-bottom: 20px;">${errorMessage}</p>
+                    <button class="btn btn-primary" onclick="location.reload()">
+                        <i class="fas fa-refresh"></i> Refresh Page
+                    </button>
+                </div>
+            `;
+        }
+
+        // Hide video container on error
+        if (videoContainerID) {
+            const videoContainer = document.getElementById(videoContainerID);
+            if (videoContainer) videoContainer.style.display = 'none';
+        }
+    }
+}
+
+// Enhanced room ID generation
+function generateRoomID() {
+    const timestamp = Date.now().toString().slice(-6);
+    const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+    return timestamp + random;
+}
+
+// Enhanced user ID generation
+function generateUserID() {
+    const timestamp = Date.now().toString();
+    const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+    return 'user_' + timestamp + '_' + random;
+}
+
+// Add CSS for loading spinner
+const loadingSpinnerCSS = `
+.loading-spinner {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+`;
+
+// Add the CSS to the document
+if (!document.getElementById('loading-spinner-styles')) {
+    const style = document.createElement('style');
+    style.id = 'loading-spinner-styles';
+    style.textContent = loadingSpinnerCSS;
+    document.head.appendChild(style);
+}
+    // Show pre-join screen and populate IDs
+    function showPreJoinScreen(roomID) {
+        // Generate random user ID for demo
+        const userID = generateUserID();
+        const userName = currentUser?.name || (currentUserType === 'parent' ? 'Parent User' : 'Staff User');
+        // Update the pre-join screen with the provided room ID and generated user info
+        roomIdDisplay.textContent = roomID;
+        userIdDisplay.textContent = userID;
+        usernameDisplay.textContent = userName;
+        // Show the pre-join screen
+        preJoinScreen.style.display = 'flex';
+        // Request camera permission if not already granted
+        if (!cameraPermissionGranted) {
+            requestCameraPermission();
+        } else {
+            // If permission already granted and camera toggle is checked, start preview
+            if (cameraToggle.checked) startCameraPreview();
+        }
+    }
+
+    async function checkCameraPermission() {
+    try {
+        // Check if we already have permission
+        if (navigator.permissions && navigator.permissions.query) {
+            const permissionStatus = await navigator.permissions.query({ name: 'camera' });
+            
+            if (permissionStatus.state === 'granted') {
+                cameraPermissionGranted = true;
+                updatePermissionStatus('Camera permission already granted', 'granted');
+                return true;
+            } else if (permissionStatus.state === 'denied') {
+                cameraPermissionGranted = false;
+                updatePermissionStatus('Camera access was previously denied', 'denied');
+                if (document.getElementById('camera-toggle')) 
+                    document.getElementById('camera-toggle').checked = false;
+                return false;
+            }
+        }
+        
+        // Fallback: try to get camera access without prompting
+        try {
+            const stream = await navigator.mediaDevices.getUserMedia({
+                video: true,
+                audio: false
+            });
+            stream.getTracks().forEach(track => track.stop());
+            cameraPermissionGranted = true;
+            updatePermissionStatus('Camera permission already granted', 'granted');
+            return true;
+        } catch (error) {
+            cameraPermissionGranted = false;
+            return false;
+        }
+    } catch (error) {
+        console.log('Camera permission check error:', error);
+        cameraPermissionGranted = false;
+        return false;
+    }
+}
+    // Request camera permission (and microphone if mic toggle is checked)
+    async function requestCameraPermission() {
+    // Prevent multiple requests
+    if (cameraPermissionRequested) return;
+    cameraPermissionRequested = true;
+
+    try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: cameraToggle.checked,
+            audio: micToggle.checked
+        });
+        
+        cameraPermissionGranted = true;
+        updatePermissionStatus('Camera and microphone access granted', 'granted');
+        
+        if (cameraToggle.checked) {
+            await startCameraPreview(cameraStream);
+        } else {
+            stopCameraPreview();
+        }
+        
+        return true;
+    } catch (error) {
+        console.error('Error accessing media devices:', error);
+        updatePermissionStatus('Unable to access camera/microphone. Please check your permissions.', 'denied');
+        cameraPermissionGranted = false;
+        if (document.getElementById('camera-toggle')) 
+            document.getElementById('camera-toggle').checked = false;
+        return false;
+    }
+}
+
+    // Start camera preview using the provided stream or by requesting a new one
+    async function startCameraPreview(stream = null) {
+        const cameraPreview = document.getElementById('camera-preview');
+        try {
+            if (!stream) {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: true,
+                    audio: false
+                });
+            }
+            // Stop any existing stream
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+            }
+            cameraStream = stream;
+            // Create or reuse video element for preview
+            let video = cameraPreview.querySelector('video');
+            if (!video) {
+                cameraPreview.innerHTML = '';
+                video = document.createElement('video');
+                video.autoplay = true;
+                video.muted = true;
+                video.playsInline = true;
+                cameraPreview.appendChild(video);
+            }
+            video.srcObject = stream;
+        } catch (error) {
+            console.error('Error starting camera preview:', error);
+            cameraPreview.innerHTML = '<div class="no-camera">Camera unavailable</div>';
+        }
+    }
+
+    function stopCameraPreview() {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
+            cameraStream = null;
+        }
+        const cameraPreview = document.getElementById('camera-preview');
+        if (cameraPreview) cameraPreview.innerHTML = '<div class="no-camera">Camera off</div>';
+    }
+
+    function updatePermissionStatus(message, status) {
+        const statusElement = document.getElementById('permission-status');
+        if (statusElement) {
+            statusElement.textContent = message;
+            statusElement.className = 'permission-status ' + (status || '');
+        }
+    }
+
+    // Join meeting using ZegoUIKitPrebuilt
+    async function joinMeeting() {
+    const roomID = roomIdDisplay.textContent || generateRoomID();
+    const userID = userIdDisplay.textContent || generateUserID();
+    const userName = usernameDisplay.textContent || (currentUser?.name || 'User');
+    const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
+        appID,
+        serverSecret,
+        roomID,
+        userID,
+        userName
+    );
+    const zp = ZegoUIKitPrebuilt.create(kitToken);
+    // Clear pre-join screen
+    document.getElementById('pre-join').style.display = 'none';
+    // Join meeting inside zego-container
+    zp.joinRoom({
+        container: document.getElementById("zego-container"),
+        sharedLinks: [{
+            name: 'Personal link',
+            url: window.location.protocol + '//' + window.location.host + window.location.pathname + '?roomID=' + roomID,
+        }],
+        scenario: {
+            mode: ZegoUIKitPrebuilt.VideoConference,
+        },
+        turnOnMicrophoneWhenJoining: micToggle.checked,
+        turnOnCameraWhenJoining: cameraToggle.checked && cameraPermissionGranted,
+        showMyCameraToggleButton: true,
+        showMyMicrophoneToggleButton: true,
+        showAudioVideoSettingsButton: true,
+        showScreenSharingButton: true,
+        showTextChat: true,
+        showUserList: true,
+        showLayoutButton: true,
+        layout: "Auto",
+        maxUsers: 16,
+    });
+}
+
+    function calculateAverageGrade(grades) {
+        const values = Object.values(grades);
+        return Math.round(values.reduce((sum, grade) => sum + grade, 0) / values.length);
+    }
+
+    function generateCalendarDays() {
+        const days = [];
+        const today = new Date();
+        const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+        for (let i = 1; i <= daysInMonth; i++) {
+            const status = Math.random() > 0.2 ? 'day-present' : (Math.random() > 0.5 ? 'day-absent' : 'day-holiday');
+            days.push({ date: i, status });
+        }
+        return days;
+    }
+
+    function addNewStudent() {
+        editingStudentId = null;
+        document.getElementById('studentModalTitle').textContent = translations[languageSwitcher.value].addStudent;
+        studentForm.reset();
+        showModal('student-form');
+    }
+
+    function editStudent(studentId) {
+        const student = mockStudents.find(s => s.id === studentId);
+        if (!student) return;
+        editingStudentId = studentId;
+        document.getElementById('studentModalTitle').textContent = translations[languageSwitcher.value].edit;
+        // Fill form with student data
+        document.getElementById('studentName').value = student.name;
+        document.getElementById('studentGrade').value = student.grade;
+        document.getElementById('studentClass').value = student.class;
+        document.getElementById('studentAttendance').value = student.attendance;
+        document.getElementById('studentMath').value = student.grades.math;
+        document.getElementById('studentScience').value = student.grades.science;
+        document.getElementById('studentEnglish').value = student.grades.english;
+        document.getElementById('studentHistory').value = student.grades.history;
+        showModal('student-form');
+    }
+
+    function handleStudentSave(e) {
+        e.preventDefault();
+        const name = document.getElementById('studentName').value;
+        const grade = document.getElementById('studentGrade').value;
+        const studentClass = document.getElementById('studentClass').value;
+        const attendance = parseInt(document.getElementById('studentAttendance').value);
+        const math = parseInt(document.getElementById('studentMath').value);
+        const science = parseInt(document.getElementById('studentScience').value);
+        const english = parseInt(document.getElementById('studentEnglish').value);
+        const history = parseInt(document.getElementById('studentHistory').value);
+        
+        if (editingStudentId) {
+            // Update existing student
+            const studentIndex = mockStudents.findIndex(s => s.id === editingStudentId);
+            if (studentIndex !== -1) {
+                mockStudents[studentIndex] = {
+                    ...mockStudents[studentIndex],
+                    name,
+                    grade,
+                    class: studentClass,
+                    attendance,
+                    grades: { math, science, english, history }
+                };
+                showToast(translations[languageSwitcher.value].studentUpdated, 'success');
+            }
+        } else {
+            // Add new student
+            const newStudent = {
+                id: Math.max(...mockStudents.map(s => s.id)) + 1,
+                name,
+                grade,
+                class: studentClass,
+                parentId: null,
+                attendance,
+                grades: { math, science, english, history },
+                assignments: [],
+                events: []
+            };
+            mockStudents.push(newStudent);
+            showToast(translations[languageSwitcher.value].studentAdded, 'success');
+        }
+        hideModal(studentModal);
+        loadTabContent('manage');
+    }
+
+    function deleteStudent(studentId) {
+        const t = translations[languageSwitcher.value];
+        if (!confirm(t.confirmDelete)) return;
+        const studentIndex = mockStudents.findIndex(s => s.id === studentId);
+        if (studentIndex !== -1) {
+            mockStudents.splice(studentIndex, 1);
+            showToast(t.studentDeleted, 'success');
+            loadTabContent('manage');
+        } else {
+            showToast(t.operationFailed, 'error');
+        }
+    }
+
+    function markAttendance() {
+        showToast('Attendance marked successfully', 'success');
+    }
+
+    function showToast(message, type) {
+        const toastContainer = document.querySelector('.toast-container');
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+            <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+            <span>${message}</span>
+        `;
+        toastContainer.appendChild(toast);
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+
+    function generateRoomID() {
+        return Math.floor(100000 + Math.random() * 900000).toString();
+    }
+
+    function generateUserID() {
+        return Math.floor(100000000 + Math.random() * 900000000).toString();
+    }
+
+    // Make functions available globally for onclick attributes
+    window.loadTabContent = loadTabContent;
+    window.showModal = showModal;
+    window.addNewStudent = addNewStudent;
+    window.editStudent = editStudent;
+    window.deleteStudent = deleteStudent;
+    window.markAttendance = markAttendance;
+    async function joinRoom() {
+  const userID = "user_" + Date.now();
+  const roomID = "ParentMeetingRoom";
+
+  try {
+    // Get token from backend
+    const res = await fetch(`http://localhost:5000/api/getZegoToken?userID=${userID}&roomID=${roomID}`);
+    if (!res.ok) {
+      throw new Error(`HTTP error! status: ${res.status}`);
+    }
+    const data = await res.json();
+
+    if (!data.token) {
+      throw new Error('No token received from server');
+    }
+
+    const kitToken = ZegoUIKitPrebuilt.generateKitTokenForProduction(
+      266235650,       // appID
+      data.token,      // token from backend
+      roomID,
+      userID,
+      document.getElementById("nameInput")?.value || "Guest"
+    );
+
+    const zp = ZegoUIKitPrebuilt.create(kitToken);
+    zp.joinRoom({
+      container: document.getElementById("zego-container"),
+      sharedLinks: [{
+        name: "Copy Link",
+        url: window.location.origin + "?roomID=" + roomID,
+      }],
+      scenario: {
+        mode: ZegoUIKitPrebuilt.VideoConference,
+      },
+      turnOnMicrophoneWhenJoining: true,
+      turnOnCameraWhenJoining: true,
+      showAudioVideoSettingsButton: true,
+      showScreenSharingButton: true,
+      showTextChat: true,
+      showUserList: true,
+    });
+  } catch (error) {
+    console.error('Error joining room:', error);
+    alert('Failed to join the room: ' + error.message);
+  }
+}
+
+
+    </script>
+</body>
+</html>
